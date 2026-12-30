@@ -3,7 +3,7 @@
     const estilo = document.createElement('style');
     estilo.textContent = `
 .con-circulos{isolation:isolate}
-section.con-circulos{position:relative}
+section.con-circulos,.diff-inner.con-circulos{position:relative}
 .circulos{position:absolute;top:0;bottom:0;left:0;right:0;overflow:hidden;pointer-events:none;z-index:-1}
 div.container.con-circulos{position:relative}
 div.container>.circulos{left:calc(50% - 50vw);right:calc(50% - 50vw)}
@@ -31,6 +31,8 @@ div.container>.circulos{left:calc(50% - 50vw);right:calc(50% - 50vw)}
         return c;
     }
     document.querySelectorAll('section:not(.hero), body > .container, footer').forEach((bloque, n) => {
+        // si la sección pinta su fondo en un contenedor interior, los círculos van dentro de él
+        bloque = bloque.querySelector(':scope > .diff-inner') || bloque;
         const capa = document.createElement('div');
         capa.className = 'circulos';
         capa.setAttribute('aria-hidden', 'true');
