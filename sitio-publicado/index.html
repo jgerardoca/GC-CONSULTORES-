@@ -1,0 +1,2533 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GC Consultores Jurídicos | Despacho Multidisciplinario</title>
+    <meta name="description" content="Despacho de abogados multidisciplinario especializado en derecho civil, mercantil, familiar, peritajes, servicios inmobiliarios y gestoría. CDMX, Estado de México y Cuernavaca.">
+    <link rel="icon" type="image/png" href="logo-gc.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --azul-profundo: #070f1c;
+            --azul-oscuro: #0a1628;
+            --azul-medio: #1a365d;
+            --azul-intermedio: #234876;
+            --dorado: #c9a84c;
+            --dorado-claro: #e0c068;
+            --dorado-suave: rgba(201, 168, 76, 0.15);
+            --blanco: #f7f5f0;
+            --gris: #8a9ab0;
+            --gris-suave: rgba(138, 154, 176, 0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: var(--azul-profundo);
+            color: var(--blanco);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        ::selection {
+            background: var(--dorado);
+            color: var(--azul-oscuro);
+        }
+
+        /* ===== PRELOADER ===== */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            background: var(--azul-profundo);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        #preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+        .preloader-ring {
+            width: 80px; height: 80px;
+            border: 2px solid var(--azul-medio);
+            border-top-color: var(--dorado);
+            border-radius: 50%;
+            animation: spin 1.2s linear infinite;
+        }
+
+        .preloader-text {
+            margin-top: 24px;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 18px;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            color: var(--dorado);
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            z-index: 1000;
+            padding: 0 40px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.5s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(7, 15, 28, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+            height: 64px;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            text-decoration: none;
+        }
+
+        .nav-logo img {
+            display: block;
+            height: 42px;
+            width: auto;
+        }
+
+        .nav-logo-mark {
+            width: 42px; height: 42px;
+            border: 1.5px solid var(--dorado);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .nav-logo-mark::before {
+            content: '';
+            position: absolute;
+            width: 28px; height: 28px;
+            border: 1px solid var(--dorado);
+            border-radius: 50%;
+            opacity: 0.5;
+        }
+
+        .nav-logo-mark span {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--dorado);
+            letter-spacing: 2px;
+        }
+
+        .nav-logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nav-logo-text .main {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--dorado);
+            letter-spacing: 3px;
+            line-height: 1;
+        }
+
+        .nav-logo-text .sub {
+            font-size: 8px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--gris);
+            margin-top: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+            padding: 8px 0;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover { opacity: 1; }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 50%;
+            width: 0; height: 1px;
+            background: var(--dorado);
+            transition: all 0.4s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover::after { width: 100%; }
+
+        .nav-cta {
+            padding: 10px 28px;
+            border: 1px solid var(--dorado);
+            color: var(--dorado);
+            text-decoration: none;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.4s;
+        }
+
+        .nav-cta:hover {
+            background: var(--dorado);
+            color: var(--azul-profundo);
+        }
+
+        .menu-btn {
+            display: none;
+            background: none; border: none;
+            color: var(--dorado);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 120px 40px 80px;
+        }
+
+        .hero-bg-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(201, 168, 76, 0.08);
+        }
+
+        .hero-bg-ring:nth-child(1) {
+            width: 600px; height: 600px;
+            top: -200px; right: -100px;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .hero-bg-ring:nth-child(2) {
+            width: 400px; height: 400px;
+            bottom: -100px; left: -100px;
+            animation: float 15s ease-in-out infinite reverse;
+        }
+
+        .hero-bg-ring:nth-child(3) {
+            width: 200px; height: 200px;
+            top: 40%; left: 60%;
+            border-color: rgba(201, 168, 76, 0.05);
+            animation: float 25s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(2deg); }
+            66% { transform: translate(-20px, 20px) rotate(-1deg); }
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            max-width: 1200px;
+            width: 100%;
+            align-items: center;
+        }
+
+        .hero-left {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 32px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: reveal 1s ease 0.3s forwards;
+        }
+
+        .hero-eyebrow .line {
+            width: 40px; height: 1px;
+            background: var(--dorado);
+        }
+
+        .hero-eyebrow span {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--dorado);
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(42px, 6vw, 72px);
+            font-weight: 300;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: reveal 1s ease 0.5s forwards;
+        }
+
+        .hero-title .accent {
+            color: var(--dorado);
+            font-weight: 600;
+            display: block;
+            font-style: italic;
+        }
+
+        .hero-desc {
+            font-size: 16px;
+            color: var(--gris);
+            max-width: 520px;
+            margin-bottom: 40px;
+            line-height: 1.8;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: reveal 1s ease 0.7s forwards;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: reveal 1s ease 0.9s forwards;
+        }
+
+        .btn-main {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 36px;
+            background: var(--dorado);
+            color: var(--azul-profundo);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-main::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: rgba(255,255,255,0.2);
+            transition: left 0.5s;
+        }
+
+        .btn-main:hover::before { left: 100%; }
+
+        .btn-main:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(201, 168, 76, 0.3);
+        }
+
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 36px;
+            border: 1px solid rgba(201, 168, 76, 0.4);
+            color: var(--blanco);
+            text-decoration: none;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.4s;
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--dorado);
+            color: var(--dorado);
+        }
+
+        .btn-ghost .arrow {
+            transition: transform 0.3s;
+        }
+
+        .btn-ghost:hover .arrow {
+            transform: translateX(4px);
+        }
+
+        .hero-right {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-visual {
+            position: relative;
+            width: 380px; height: 380px;
+        }
+
+        .hero-visual .ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid;
+        }
+
+        .hero-visual .ring-outer {
+            width: 100%; height: 100%;
+            border-color: rgba(201, 168, 76, 0.2);
+            animation: rotate-slow 30s linear infinite;
+        }
+
+        .hero-visual .ring-outer::before,
+        .hero-visual .ring-outer::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(201, 168, 76, 0.1);
+        }
+
+        .hero-visual .ring-outer::before {
+            inset: 20px;
+        }
+
+        .hero-visual .ring-outer::after {
+            inset: 40px;
+            border-color: rgba(201, 168, 76, 0.15);
+        }
+
+        .hero-visual .ring-middle {
+            width: 280px; height: 280px;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            border-color: rgba(201, 168, 76, 0.25);
+            animation: rotate-slow 20s linear infinite reverse;
+        }
+
+        .hero-visual .ring-inner {
+            width: 180px; height: 180px;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            border-color: var(--dorado);
+            background: rgba(201, 168, 76, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-visual .ring-inner span {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            font-weight: 300;
+            color: var(--dorado);
+            letter-spacing: 6px;
+        }
+
+        .hero-visual .dot {
+            position: absolute;
+            width: 6px; height: 6px;
+            background: var(--dorado);
+            border-radius: 50%;
+            top: 50%; left: 50%;
+        }
+
+        .hero-visual .dot:nth-of-type(4) { transform: rotate(0deg) translateY(-190px); }
+        .hero-visual .dot:nth-of-type(5) { transform: rotate(120deg) translateY(-190px); }
+        .hero-visual .dot:nth-of-type(6) { transform: rotate(240deg) translateY(-190px); }
+
+        @keyframes rotate-slow { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+        /* Scroll indicator */
+        .scroll-ind {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            opacity: 0.5;
+            animation: reveal 1s ease 1.5s forwards, bounce 2s ease infinite;
+            opacity: 0;
+        }
+
+        .scroll-ind span {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--gris);
+        }
+
+        .scroll-ind .mouse {
+            width: 20px; height: 32px;
+            border: 1px solid var(--gris);
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .scroll-ind .mouse::after {
+            content: '';
+            position: absolute;
+            top: 6px; left: 50%;
+            transform: translateX(-50%);
+            width: 2px; height: 6px;
+            background: var(--dorado);
+            border-radius: 1px;
+            animation: scroll-wheel 2s ease infinite;
+        }
+
+        @keyframes scroll-wheel {
+            0% { top: 6px; opacity: 1; }
+            100% { top: 18px; opacity: 0; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        @keyframes reveal {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== SECTIONS COMMON ===== */
+        section { position: relative; }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .section-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .section-eyebrow .line {
+            width: 32px; height: 1px;
+            background: var(--dorado);
+        }
+
+        .section-eyebrow span {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--dorado);
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(32px, 4.5vw, 52px);
+            font-weight: 300;
+            line-height: 1.15;
+            margin-bottom: 24px;
+        }
+
+        .section-title em {
+            color: var(--dorado);
+            font-weight: 600;
+            font-style: italic;
+        }
+
+        .section-desc {
+            color: var(--gris);
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 520px;
+        }
+
+        /* Reveal on scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+
+        /* ===== ABOUT ===== */
+        .about {
+            padding: 140px 0;
+            background: var(--azul-oscuro);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 100px;
+            align-items: start;
+        }
+
+        .about-visual {
+            position: relative;
+            min-height: 480px;
+            height: auto;
+        }
+
+        .about-visual .geo-pattern {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .geo-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(201, 168, 76, 0.15);
+        }
+
+        .geo-ring:nth-child(1) { width: 420px; height: 420px; }
+        .geo-ring:nth-child(2) { width: 340px; height: 340px; border-color: rgba(201, 168, 76, 0.2); }
+        .geo-ring:nth-child(3) { width: 260px; height: 260px; border-color: rgba(201, 168, 76, 0.25); }
+        .geo-ring:nth-child(4) { width: 180px; height: 180px; border-color: var(--dorado); background: rgba(201, 168, 76, 0.03); }
+
+        .geo-segment {
+            position: absolute;
+            width: 2px;
+            height: 40px;
+            background: var(--dorado);
+            opacity: 0.3;
+        }
+
+        .about-card {
+            position: relative;
+            margin-top: 20px;
+            background: var(--azul-profundo);
+            border: 1px solid rgba(201, 168, 76, 0.15);
+            padding: 20px 24px;
+            max-width: 280px;
+        }
+
+        .about-card h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            color: var(--dorado);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .about-card p {
+            font-size: 12px;
+            color: var(--gris);
+            line-height: 1.6;
+        }
+
+        /* ===== DIFFERENTIATOR ===== */
+        .diff {
+            padding: 0;
+            position: relative;
+        }
+
+        .diff-inner {
+            background: var(--azul-medio);
+            padding: 120px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .diff-inner::before {
+            content: '';
+            position: absolute;
+            top: -100px; right: -100px;
+            width: 400px; height: 400px;
+            border: 1px solid rgba(201, 168, 76, 0.08);
+            border-radius: 50%;
+        }
+
+        .diff-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .diff-card {
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .diff-card:nth-child(2) {
+            background: rgba(7, 15, 28, 0.3);
+            border-left: 1px solid rgba(201, 168, 76, 0.1);
+            border-right: 1px solid rgba(201, 168, 76, 0.1);
+        }
+
+        .diff-card .diff-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 56px;
+            font-weight: 300;
+            color: rgba(201, 168, 76, 0.15);
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+
+        .diff-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--blanco);
+            margin-bottom: 16px;
+        }
+
+        .diff-card:nth-child(2) h3 { color: var(--dorado); }
+
+        .diff-card p {
+            font-size: 14px;
+            color: var(--gris);
+            line-height: 1.7;
+        }
+
+        .diff-fusion {
+            text-align: center;
+            margin-top: 60px;
+            padding: 0 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .diff-fusion h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            color: var(--dorado);
+            font-weight: 400;
+            margin-bottom: 12px;
+        }
+
+        .diff-fusion p {
+            color: var(--gris);
+            font-size: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ===== SERVICES ===== */
+        .services {
+            padding: 140px 0;
+            background: var(--azul-profundo);
+        }
+
+        .services-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .services-header .section-eyebrow {
+            justify-content: center;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .service-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(201, 168, 76, 0.08);
+            padding: 48px 36px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--dorado), transparent);
+            transform: scaleX(0);
+            transition: transform 0.5s;
+        }
+
+        .service-card:hover {
+            border-color: rgba(201, 168, 76, 0.2);
+            transform: translateY(-8px);
+            background: rgba(255,255,255,0.04);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card .card-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 13px;
+            color: var(--dorado);
+            letter-spacing: 3px;
+            margin-bottom: 24px;
+        }
+
+        .service-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 26px;
+            font-weight: 600;
+            color: var(--blanco);
+            margin-bottom: 16px;
+        }
+
+        .service-card p {
+            font-size: 14px;
+            color: var(--gris);
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+
+        .service-card ul {
+            list-style: none;
+        }
+
+        .service-card li {
+            font-size: 13px;
+            color: var(--blanco);
+            opacity: 0.7;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .service-card li::before {
+            content: '';
+            width: 5px; height: 5px;
+            background: var(--dorado);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* ===== TEAM ===== */
+        .team {
+            padding: 140px 0;
+            background: var(--azul-oscuro);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team::before {
+            content: '';
+            position: absolute;
+            top: -200px; right: -200px;
+            width: 500px; height: 500px;
+            border: 1px solid rgba(201, 168, 76, 0.06);
+            border-radius: 50%;
+        }
+
+        .team-header {
+            text-align: center;
+            margin-bottom: 80px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .team-header .section-eyebrow {
+            justify-content: center;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .team-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(201, 168, 76, 0.08);
+            padding: 40px 28px;
+            text-align: center;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .team-card:hover {
+            border-color: rgba(201, 168, 76, 0.2);
+            transform: translateY(-8px);
+            background: rgba(255,255,255,0.04);
+        }
+
+        .team-card .team-icon {
+            width: 56px; height: 56px;
+            border: 1px solid var(--dorado);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .team-card .team-icon span {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--dorado);
+        }
+
+        .team-card h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--blanco);
+            margin-bottom: 8px;
+        }
+
+        .team-card p {
+            font-size: 13px;
+            color: var(--gris);
+            line-height: 1.6;
+        }
+
+        /* ===== PERITAJE ===== */
+        .peritaje {
+            padding: 140px 0;
+            background: var(--azul-profundo);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .peritaje::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px; height: 600px;
+            border: 1px solid rgba(201, 168, 76, 0.06);
+            border-radius: 50%;
+        }
+
+        .peritaje::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px; height: 400px;
+            border: 1px solid rgba(201, 168, 76, 0.1);
+            border-radius: 50%;
+        }
+
+        .peritaje-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+            position: relative;
+            z-index: 2;
+        }
+
+        .peritaje-visual {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 500px;
+        }
+
+        .peritaje-ring {
+            position: absolute;
+            top: 50%; left: 50%;
+            border-radius: 50%;
+            border: 1px solid rgba(201, 168, 76, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .peritaje-ring.outer {
+            width: 380px; height: 380px;
+            margin-top: -190px; margin-left: -190px;
+            animation: pulse-ring 4s ease-in-out infinite;
+        }
+
+        .peritaje-ring.middle {
+            width: 280px; height: 280px;
+            margin-top: -140px; margin-left: -140px;
+            border-color: rgba(201, 168, 76, 0.3);
+        }
+
+        .peritaje-ring.inner {
+            width: 180px; height: 180px;
+            margin-top: -90px; margin-left: -90px;
+            background: rgba(201, 168, 76, 0.05);
+            border-color: var(--dorado);
+        }
+
+        .peritaje-ring.inner span {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--dorado);
+            text-align: center;
+        }
+
+        @keyframes pulse-ring {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.7; }
+        }
+
+        .peritaje-areas {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 36px;
+        }
+
+        .peritaje-area-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(201, 168, 76, 0.08);
+            padding: 24px;
+            transition: all 0.4s;
+            display: block;
+            text-decoration: none;
+        }
+
+        .peritaje-area-card:hover {
+            border-color: rgba(201, 168, 76, 0.25);
+            background: rgba(255,255,255,0.04);
+            transform: translateY(-4px);
+        }
+
+        .peritaje-area-card h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--dorado);
+            margin-bottom: 6px;
+        }
+
+        .peritaje-area-card p {
+            font-size: 12px;
+            color: var(--gris);
+            line-height: 1.6;
+        }
+        .peritaje-area-card:only-child h4,
+        .peritaje-area-card h4:only-child {
+            margin-bottom: 0;
+            text-align: center;
+        }
+
+        /* ===== REALTY ===== */
+        .realty {
+            padding: 140px 0;
+            background: var(--azul-oscuro);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .realty::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px; height: 500px;
+            border: 1px solid rgba(201, 168, 76, 0.06);
+            border-radius: 50%;
+        }
+
+        .realty-header {
+            text-align: center;
+            margin-bottom: 80px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .realty-header .section-eyebrow {
+            justify-content: center;
+        }
+
+        .realty-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .realty-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(201, 168, 76, 0.08);
+            padding: 48px 36px;
+            text-align: center;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .realty-card:hover {
+            border-color: rgba(201, 168, 76, 0.2);
+            transform: translateY(-8px);
+            background: rgba(255,255,255,0.04);
+        }
+
+        .realty-card .realty-icon {
+            width: 56px; height: 56px;
+            border: 1px solid var(--dorado);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+        }
+
+        .realty-card .realty-icon span {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--dorado);
+        }
+
+        .realty-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--blanco);
+            margin-bottom: 12px;
+        }
+
+        .realty-card p {
+            font-size: 14px;
+            color: var(--gris);
+            line-height: 1.7;
+        }
+
+        /* ===== GESTORIA ===== */
+        .gestoria {
+            padding: 140px 0;
+            background: var(--azul-profundo);
+        }
+
+        .gestoria-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .gestoria-header .section-eyebrow {
+            justify-content: center;
+        }
+
+        .gestoria-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .gestoria-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(201, 168, 76, 0.08);
+            padding: 32px 24px;
+            text-align: center;
+            transition: all 0.4s;
+        }
+
+        .gestoria-card:hover {
+            border-color: rgba(201, 168, 76, 0.2);
+            background: rgba(255,255,255,0.04);
+        }
+
+        .gestoria-card .gest-icon {
+            width: 44px; height: 44px;
+            border: 1px solid var(--dorado);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+
+        .gestoria-card .gest-icon span {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--dorado);
+        }
+
+        .gestoria-card h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--blanco);
+            margin-bottom: 8px;
+        }
+
+        .gestoria-card p {
+            font-size: 12px;
+            color: var(--gris);
+            line-height: 1.6;
+        }
+
+        /* ===== PROCESS ===== */
+        .process {
+            padding: 140px 0;
+            background: var(--azul-medio);
+        }
+
+        .process-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .process-header .section-eyebrow {
+            justify-content: center;
+        }
+
+        .process-timeline {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .process-timeline::before {
+            content: '';
+            position: absolute;
+            top: 24px; left: 60px; right: 60px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--dorado), transparent);
+            opacity: 0.3;
+        }
+
+        .process-step {
+            text-align: center;
+            flex: 1;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-icon {
+            width: 48px; height: 48px;
+            border: 1px solid var(--dorado);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            background: var(--azul-medio);
+            position: relative;
+        }
+
+        .step-icon span {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--dorado);
+        }
+
+        .step-icon::after {
+            content: '';
+            position: absolute;
+            inset: -6px;
+            border: 1px solid rgba(201, 168, 76, 0.15);
+            border-radius: 50%;
+        }
+
+        .process-step h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--blanco);
+            margin-bottom: 10px;
+        }
+
+        .process-step p {
+            font-size: 13px;
+            color: var(--gris);
+            max-width: 180px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* ===== COVERAGE ===== */
+        .coverage {
+            padding: 100px 0;
+            background: var(--azul-profundo);
+            border-top: 1px solid rgba(201, 168, 76, 0.06);
+            border-bottom: 1px solid rgba(201, 168, 76, 0.06);
+        }
+
+        .coverage-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .coverage-item {
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        .coverage-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: 0; top: 50%;
+            transform: translateY(-50%);
+            width: 1px; height: 60px;
+            background: rgba(201, 168, 76, 0.1);
+        }
+
+        .coverage-item .loc-icon {
+            width: 48px; height: 48px;
+            border: 1px solid rgba(201, 168, 76, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .coverage-item .loc-icon::after {
+            content: '';
+            width: 8px; height: 8px;
+            background: var(--dorado);
+            border-radius: 50%;
+        }
+
+        .coverage-item h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--blanco);
+            margin-bottom: 6px;
+        }
+
+        .coverage-item p {
+            font-size: 13px;
+            color: var(--gris);
+        }
+
+        /* ===== CONTACT ===== */
+        .contact {
+            padding: 140px 0 80px;
+            background: var(--azul-oscuro);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: -200px; left: 50%;
+            transform: translateX(-50%);
+            width: 600px; height: 600px;
+            border: 1px solid rgba(201, 168, 76, 0.06);
+            border-radius: 50%;
+        }
+
+        .contact .section-title {
+            margin-bottom: 16px;
+        }
+
+        .contact-desc {
+            color: var(--gris);
+            font-size: 16px;
+            max-width: 480px;
+            margin: 0 auto 60px;
+            line-height: 1.8;
+        }
+
+        .contact-box {
+            display: inline-block;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(201, 168, 76, 0.15);
+            padding: 60px 80px;
+            position: relative;
+        }
+
+        .contact-box::before,
+        .contact-box::after {
+            content: '';
+            position: absolute;
+            width: 20px; height: 20px;
+            border-color: var(--dorado);
+            border-style: solid;
+        }
+
+        .contact-box::before {
+            top: -1px; left: -1px;
+            border-width: 1px 0 0 1px;
+        }
+
+        .contact-box::after {
+            bottom: -1px; right: -1px;
+            border-width: 0 1px 1px 0;
+        }
+
+        .contact-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--dorado);
+            margin-bottom: 16px;
+        }
+
+        .contact-phone {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            font-weight: 300;
+            color: var(--blanco);
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            text-decoration: none;
+            display: block;
+            transition: color 0.3s;
+        }
+
+        .contact-phone:hover { color: var(--dorado); }
+
+        .contact-note {
+            font-size: 14px;
+            color: var(--gris);
+            margin-bottom: 32px;
+        }
+
+        .contact-footer {
+            margin-top: 80px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(201, 168, 76, 0.08);
+        }
+
+        .contact-footer p {
+            font-size: 13px;
+            color: var(--gris);
+        }
+
+        .contact-footer .name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            color: var(--dorado);
+            letter-spacing: 2px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #040a14;
+            padding: 30px 40px;
+            text-align: center;
+            border-top: 1px solid rgba(201, 168, 76, 0.06);
+        }
+
+        footer p {
+            font-size: 11px;
+            color: var(--gris);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* ===== WHATSAPP FLOAT ===== */
+        .wa-float {
+            position: fixed;
+            bottom: 30px; right: 30px;
+            width: 60px; height: 60px;
+            background: #128c7e;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            box-shadow: 0 4px 20px rgba(18, 140, 126, 0.4);
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .wa-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 30px rgba(18, 140, 126, 0.5);
+        }
+
+        .wa-float svg {
+            width: 28px; height: 28px;
+            fill: white;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .navbar { padding: 0 20px; }
+            .nav-links { display: none; }
+            .nav-cta { display: none; }
+            .menu-btn { display: block; }
+
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(7, 15, 28, 0.97);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+                padding: 12px 24px 20px;
+                gap: 4px;
+            }
+
+            .nav-links.active a {
+                padding: 12px 0;
+                font-size: 13px;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 60px;
+            }
+
+            .hero-left { order: 2; }
+            .hero-right { order: 1; }
+
+            .hero-visual { width: 280px; height: 280px; }
+            .hero-visual .ring-inner { width: 140px; height: 140px; }
+            .hero-visual .ring-inner span { font-size: 36px; }
+
+            .hero-desc { margin-left: auto; margin-right: auto; }
+            .hero-cta-group { justify-content: center; }
+
+            .about-grid,
+            .peritaje-grid {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+
+            .about-visual { min-height: 420px; height: auto; }
+            .geo-ring:nth-child(1) { width: 300px; height: 300px; }
+            .geo-ring:nth-child(2) { width: 240px; height: 240px; }
+            .geo-ring:nth-child(3) { width: 180px; height: 180px; }
+            .geo-ring:nth-child(4) { width: 120px; height: 120px; }
+
+            .diff-grid { grid-template-columns: 1fr; }
+            .diff-card:nth-child(2) {
+                border-left: none;
+                border-right: none;
+                border-top: 1px solid rgba(201, 168, 76, 0.1);
+                border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+            }
+
+            .services-grid { grid-template-columns: 1fr; }
+
+            .team-grid { grid-template-columns: repeat(2, 1fr); }
+
+            .peritaje-areas { grid-template-columns: 1fr; }
+
+            .realty-grid { grid-template-columns: 1fr; }
+
+            .gestoria-grid { grid-template-columns: repeat(2, 1fr); }
+
+            .process-timeline {
+                flex-direction: column;
+                gap: 48px;
+            }
+
+            .process-timeline::before {
+                display: none;
+            }
+
+            .process-step { max-width: 300px; margin: 0 auto; }
+
+            .coverage-grid { grid-template-columns: 1fr; }
+            .coverage-item:not(:last-child)::after { display: none; }
+            .coverage-item { border-bottom: 1px solid rgba(201, 168, 76, 0.06); }
+
+            .contact-box { padding: 40px 30px; width: 90%; }
+            .contact-phone { font-size: 32px; }
+        }
+
+        @media (max-width: 600px) {
+            .hero-title { font-size: 36px; }
+            .section-title { font-size: 28px; }
+            .container { padding: 0 24px; }
+            .contact-box { padding: 32px 20px; }
+            .contact-phone { font-size: 28px; }
+            .team-grid { grid-template-columns: 1fr; }
+            .gestoria-grid { grid-template-columns: 1fr; }
+        }
+
+        /* ===== SEPARADORES DORADOS ===== */
+        .gold-separator {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--dorado) 20%, var(--dorado) 80%, transparent);
+            opacity: 0.25;
+        }
+
+        /* ===== NUMEROS DECORATIVOS DE SECCION ===== */
+        .section-num-deco {
+            position: absolute;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(100px, 15vw, 200px);
+            font-weight: 300;
+            color: rgba(201, 168, 76, 0.04);
+            line-height: 1;
+            pointer-events: none;
+            user-select: none;
+            right: clamp(20px, 5vw, 60px);
+            top: 40px;
+            z-index: 0;
+        }
+
+        /* ===== FOTO DEL TITULAR ===== */
+        .about-photo-wrap {
+            position: relative;
+            width: 100%;
+            max-width: 260px;
+            aspect-ratio: 1/1;
+            margin: 0 auto;
+        }
+        .about-photo-wrap::before {
+            content: '';
+            position: absolute;
+            inset: -28px;
+            border: 1px solid rgba(201, 168, 76, 0.07);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .about-photo {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center 20%;
+            border: 1px solid rgba(201, 168, 76, 0.4);
+            position: relative;
+            z-index: 2;
+        }
+        .about-photo-frame {
+            position: absolute;
+            inset: -14px;
+            border: 1px solid rgba(201, 168, 76, 0.15);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* ===== FORMULARIO DE CONTACTO ===== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 60px;
+            margin-top: 60px;
+            text-align: left;
+        }
+        .contact-info h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--dorado);
+            margin-bottom: 24px;
+        }
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        .contact-info-icon {
+            width: 36px;
+            height: 36px;
+            border: 1px solid var(--dorado);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--dorado);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .contact-info-item img {
+            width: 36px;
+            height: auto;
+            display: block;
+            flex-shrink: 0;
+        }
+        .contact-info-text {
+            font-size: 14px;
+            color: var(--gris);
+            line-height: 1.6;
+        }
+        .contact-info-label {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--dorado);
+            margin-bottom: 2px;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .form-group.full { grid-column: 1 / -1; }
+        .form-group label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--dorado);
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(201, 168, 76, 0.2);
+            padding: 12px 14px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            color: var(--blanco);
+            outline: none;
+            transition: border-color 0.2s;
+            border-radius: 0;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus { border-color: var(--dorado); }
+        .form-group textarea { resize: vertical; min-height: 120px; }
+        .form-group select option {
+            background: var(--azul-oscuro);
+            color: var(--blanco);
+        }
+        .form-submit {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 36px;
+            background: var(--dorado);
+            color: var(--azul-profundo);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s;
+        }
+        .form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(201, 168, 76, 0.3);
+        }
+        .form-success {
+            display: none;
+            padding: 16px;
+            background: rgba(201, 168, 76, 0.08);
+            border-left: 3px solid var(--dorado);
+            font-size: 14px;
+            color: var(--blanco);
+            margin-top: 16px;
+        }
+
+        /* ===== FOOTER COMPLETO ===== */
+        .footer-full {
+            background: #040a14;
+            padding: 50px 40px 30px;
+            border-top: 1px solid rgba(201, 168, 76, 0.06);
+        }
+        .footer-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+        }
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            color: var(--dorado);
+            letter-spacing: 2px;
+        }
+        .footer-copy {
+            font-size: 12px;
+            color: var(--gris);
+            margin-top: 6px;
+        }
+        .footer-links {
+            display: flex;
+            gap: 24px;
+        }
+        .footer-links a {
+            font-size: 11px;
+            letter-spacing: 0.1em;
+            color: var(--gris);
+            text-transform: uppercase;
+            transition: color 0.2s;
+            text-decoration: none;
+        }
+        .footer-links a:hover { color: var(--dorado); }
+        .footer-social {
+            display: flex;
+            gap: 12px;
+        }
+        .social-dot {
+            width: 36px;
+            height: 36px;
+            border: 1px solid rgba(201, 168, 76, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            color: var(--gris);
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        .social-dot:hover {
+            border-color: var(--dorado);
+            color: var(--dorado);
+        }
+
+        /* ===== ICONOS SVG INMOBILIARIA ===== */
+        .realty-icon-svg {
+            width: 48px;
+            height: 48px;
+            stroke: var(--dorado);
+            stroke-width: 1.2;
+            fill: none;
+            margin: 0 auto 20px;
+        }
+
+        @media (max-width: 900px) {
+            .contact-grid { grid-template-columns: 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+            .about-photo-wrap { max-width: 220px; }
+        }
+        @media (max-width: 600px) {
+            .footer-inner { flex-direction: column; text-align: center; }
+            .footer-links { flex-wrap: wrap; justify-content: center; }
+        }
+
+        /* ===== TEXTO JUSTIFICADO ===== */
+        .hero-desc,
+        .section-desc,
+        .about-card p,
+        .service-card p,
+        .contact-desc {
+            text-align: justify;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PRELOADER -->
+    <div id="preloader">
+        <div class="preloader-ring"></div>
+        <img src="logo-preloader.png" alt="GC" style="height: 40px; margin-top: 20px;">
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="navbar" id="navbar">
+        <a href="#inicio" class="nav-logo">
+            <img src="logo-navbar.png" alt="GC" style="height: 42px; width: auto;">
+            <div class="nav-logo-text">
+                <span class="main">GC</span>
+                <span class="sub">Consultores Jurídicos</span>
+            </div>
+        </a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#equipo">Equipo</a></li>
+                <li><a href="#peritaje">Peritaje</a></li>
+                <li><a href="#inmobiliaria">Inmobiliaria</a></li>
+                <li><a href="#gestoria">Gestoría</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+        <a href="https://wa.me/5215570070069" class="nav-cta" target="_blank">WhatsApp</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">&#9776;</button>
+    </header>
+
+    <!-- HERO -->
+    <section id="inicio" class="hero">
+        <div class="hero-bg-ring"></div>
+        <div class="hero-bg-ring"></div>
+        <div class="hero-bg-ring"></div>
+
+        <div class="hero-grid container">
+            <div class="hero-left">
+                <div class="hero-eyebrow">
+                    <div class="line"></div>
+                    <span>Primera asesoría gratuita</span>
+                </div>
+                <h1 class="hero-title">
+                    Soluciones jurídicas
+                    <span class="accent">integrales</span>
+                </h1>
+                <p class="hero-desc">
+                    Despacho de abogados multidisciplinario con equipo especializado en derecho civil, 
+                    mercantil, familiar, penal, laboral y administrativo. Contamos con peritos calificados en múltiples disciplinas, 
+                    servicios inmobiliarios y gestoría. Atención en CDMX, Estado de México y Cuernavaca.
+                </p>
+                <div class="hero-cta-group">
+                    <a href="https://wa.me/5215570070069" class="btn-main" target="_blank">
+                        Agendar asesoría
+                    </a>
+                    <a href="#servicios" class="btn-ghost">
+                        Conocer servicios <span class="arrow">&rarr;</span>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="hero-visual">
+                    <div class="ring ring-outer"></div>
+                    <div class="ring ring-middle"></div>
+                    <div class="ring ring-inner" style="overflow: hidden; display: flex; align-items: center; justify-content: center;"><img src="logo-transparente.png" alt="GC" style="width: 70%; height: 70%; object-fit: contain; opacity: 0.9;"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-ind">
+            <div class="mouse"></div>
+            <span>Desplazar</span>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about">
+        <div class="section-num-deco" aria-hidden="true">02</div>
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content reveal">
+                    <div class="section-eyebrow">
+                        <div class="line"></div>
+                        <span>Quiénes somos</span>
+                    </div>
+                    <p class="section-desc">
+                        En GC Consultores Jurídicos somos un equipo de abogados y profesionales especializados 
+                        que trabajamos de manera coordinada para ofrecer soluciones integrales. 
+                        Desde litigio estratégico hasta peritajes técnicos, pasando por la administración 
+                        de inmuebles y trámites administrativos.
+                    </p>
+                    <p class="section-desc" style="margin-top: 16px;">
+                        La mayoría de los despachos dependen de peritos externos. Nosotros contamos con 
+                        peritos propios en grafoscopía, documentoscopía, agrimensura, valuación, arquitectura 
+                        y criminalística. Eso ahorra tiempo, dinero y coordina la estrategia legal con la 
+                        prueba técnica desde el primer día.
+                    </p>
+                </div>
+                <div class="about-visual reveal reveal-delay-1" style="position: relative;">
+                    <div class="about-photo-wrap">
+                        <img src="foto-licenciado-thumb.png" alt="Lic. José Gerardo Cañas Aguilar" class="about-photo">
+                        <div class="about-photo-frame"></div>
+                    </div>
+                    <div class="about-card">
+                        <h4>Diferencia clave</h4>
+                        <p>Bufete multidisciplinario con abogados, peritos y asesores inmobiliarios en un solo despacho. Litigamos tu caso y aportamos la prueba técnica que puede ganar el juicio.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="gold-separator"></div>
+
+    <!-- DIFFERENTIATOR -->
+    <section class="diff">
+        <div class="section-num-deco" aria-hidden="true">03</div>
+        <div class="diff-inner">
+            <div class="container">
+                <div class="diff-grid reveal">
+                    <div class="diff-card">
+                        <div class="diff-num">01</div>
+                        <h3>Abogados</h3>
+                        <p>Equipo de litigantes especializados en civil, mercantil y familiar. Conocen el procedimiento a fondo.</p>
+                    </div>
+                    <div class="diff-card">
+                        <div class="diff-num">02</div>
+                        <h3>Peritos</h3>
+                        <p>Peritos calificados en firmas, documentos, agrimensura, valuación, arquitectura y criminalística.</p>
+                    </div>
+                    <div class="diff-card">
+                        <div class="diff-num">03</div>
+                        <h3>Integrales</h3>
+                        <p>En GC Consultores Jurídicos tienes abogados, peritos, asesores inmobiliarios y gestores en un solo lugar.</p>
+                    </div>
+                </div>
+                <div class="diff-fusion reveal">
+                    <h4>Un solo despacho, múltiples soluciones</h4>
+                    <p>Cobertura en CDMX, Estado de México y Cuernavaca. Estrategia legal, prueba pericial, servicios inmobiliarios y gestoría coordinados desde el inicio.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="gold-separator"></div>
+
+    <!-- SERVICES -->
+    <section id="servicios" class="services">
+        <div class="section-num-deco" aria-hidden="true">04</div>
+        <div class="container">
+            <div class="services-header reveal">
+                <div class="section-eyebrow">
+                    <div class="line"></div>
+                    <span>Áreas de práctica</span>
+                </div>
+                <h2 class="section-title">Servicios <em>legales y periciales</em></h2>
+                <p class="section-desc" style="max-width: none;">Especialización que se adapta a lo que necesitas, con la garantía de un equipo multidisciplinario.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <div class="card-num">01</div>
+                    <h3>Derecho Civil</h3>
+                    <p>Contratos, obligaciones, responsabilidad civil, daños y perjuicios, propiedad y posesión.</p>
+                    <ul>
+                        <li>Contratos de compraventa</li>
+                        <li>Arrendamientos</li>
+                        <li>Juicios de nulidad</li>
+                        <li>Prescripción adquisitiva</li>
+                    </ul>
+                </div>
+                <div class="service-card reveal reveal-delay-1">
+                    <div class="card-num">02</div>
+                    <h3>Derecho Mercantil</h3>
+                    <p>Cobro de deudas, contratos mercantiles, sociedades, concursos mercantiles, quiebras.</p>
+                    <ul>
+                        <li>Vía ejecutiva mercantil</li>
+                        <li>Embargo de bienes</li>
+                        <li>Contratos comerciales</li>
+                        <li>Cobro de facturas y pagarés</li>
+                    </ul>
+                </div>
+                <div class="service-card reveal reveal-delay-2">
+                    <div class="card-num">03</div>
+                    <h3>Derecho Familiar</h3>
+                    <p>Divorcios, pensión alimenticia, guarda y custodia, filiación, régimen matrimonial.</p>
+                    <ul>
+                        <li>Divorcio voluntario y necesario</li>
+                        <li>Pensión alimenticia</li>
+                        <li>Guarda y custodia</li>
+                        <li>Juicios de filiación</li>
+                    </ul>
+                </div>
+                <div class="service-card reveal">
+                    <div class="card-num">04</div>
+                    <h3>Derecho Penal</h3>
+                    <p>Defensa en procesos penales, querellas, denuncias, amparos y revisión de procedimientos.</p>
+                    <ul>
+                        <li>Defensa penal en todas las etapas</li>
+                        <li>Querellas y denuncias</li>
+                        <li>Amparo penal</li>
+                        <li>Revisión de procedimientos</li>
+                    </ul>
+                </div>
+                <div class="service-card reveal reveal-delay-1">
+                    <div class="card-num">05</div>
+                    <h3>Derecho Laboral</h3>
+                    <p>Despido injustificado, renuncias, finiquitos, demandas por prestaciones y juicios laborales.</p>
+                    <ul>
+                        <li>Despido injustificado</li>
+                        <li>Finiquitos y renuncias</li>
+                        <li>Prestaciones y beneficios</li>
+                        <li>Conciliación y juicios laborales</li>
+                    </ul>
+                </div>
+                <div class="service-card reveal reveal-delay-2">
+                    <div class="card-num">06</div>
+                    <h3>Derecho Administrativo</h3>
+                    <p>Recursos de revisión, nulidad, amparo contra actos de autoridad y defensa fiscal.</p>
+                    <ul>
+                        <li>Recursos de revisión y revocación</li>
+                        <li>Nulidad de actos administrativos</li>
+                        <li>Amparo contra autoridad</li>
+                        <li>Defensa fiscal y multas</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="gold-separator"></div>
+
+    <!-- TEAM -->
+    <section id="equipo" class="team">
+        <div class="section-num-deco" aria-hidden="true">05</div>
+        <div class="container">
+            <div class="team-header reveal">
+                <div class="section-eyebrow">
+                    <div class="line"></div>
+                    <span>Nuestro equipo</span>
+                </div>
+                <h2 class="section-title">Profesionales <em>a tu servicio</em></h2>
+                <p class="section-desc" style="max-width: 900px; margin-left: auto; margin-right: auto;">Un despacho con abogados especializados y peritos calificados en múltiples disciplinas.</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-card reveal">
+                    <div class="team-icon"><span>GC</span></div>
+                    <h4>Lic. José Gerardo Cañas Aguilar</h4>
+                    <p>Titular del despacho. Abogado litigante y perito en grafoscopía, documentoscopía, dactiloscopía y criminalística.</p>
+                </div>
+                <div class="team-card reveal reveal-delay-1">
+                    <div class="team-icon"><span>A</span></div>
+                    <h4>Abogados Asociados</h4>
+                    <p>Equipo de litigantes especializados en materia civil, mercantil, familiar, penal, laboral y administrativo.</p>
+                </div>
+                <div class="team-card reveal reveal-delay-2">
+                    <div class="team-icon"><span>P</span></div>
+                    <h4>Peritos Técnicos</h4>
+                    <p>Peritos en agrimensura, topografía, arquitectura, valuación de inmuebles, DRO en CDMX y Edo. de México, dactiloscopía y criminalística.</p>
+                </div>
+                <div class="team-card reveal reveal-delay-3">
+                    <div class="team-icon"><span>I</span></div>
+                    <h4>Asesores Inmobiliarios</h4>
+                    <p>Especialistas en administración, venta y renta de inmuebles.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="gold-separator"></div>
+
+    <!-- PERITAJE -->
+    <section id="peritaje" class="peritaje">
+        <div class="section-num-deco" aria-hidden="true">06</div>
+        <div class="container">
+            <div class="peritaje-grid">
+                <div class="peritaje-visual reveal">
+                    <div class="peritaje-ring outer"></div>
+                    <div class="peritaje-ring middle"></div>
+                    <div class="peritaje-ring inner"><span>Peritos<br>Calificados</span></div>
+                </div>
+                <div class="peritaje-content reveal reveal-delay-1">
+                    <div class="section-eyebrow">
+                        <div class="line"></div>
+                        <span>Peritajes multidisciplinarios</span>
+                    </div>
+                    <h2 class="section-title">Peritos calificados en <em>diversas disciplinas</em></h2>
+                    <p class="section-desc">
+                        Cuando alguien niega una firma, cuestiona un testamento, requiere una valuación
+                        o necesita dictamen técnico en obra, un pericial puede ser la prueba que decida el juicio.
+                    </p>
+                    <p class="section-desc" style="margin-top: 12px;">
+                        Contamos con peritos acreditados ante los Tribunales de la Ciudad de México,
+                        Estado de México y Morelos. Nuestros dictámenes tienen valor probatorio en
+                        cualquier juicio de estas jurisdicciones.
+                    </p>
+                    <div class="peritaje-areas">
+                        <a href="peritajes.html#grafoscopia" class="peritaje-area-card"><h4>Grafoscopía</h4></a>
+                        <a href="peritajes.html#documentoscopia" class="peritaje-area-card"><h4>Documentoscopía</h4></a>
+                        <a href="peritajes.html#dactiloscopia" class="peritaje-area-card"><h4>Dactiloscopía</h4></a>
+                        <a href="peritajes.html#criminalistica" class="peritaje-area-card"><h4>Criminalística</h4></a>
+                        <a href="peritajes.html#agrimensura" class="peritaje-area-card"><h4>Agrimensura</h4></a>
+                        <a href="peritajes.html#topografia" class="peritaje-area-card"><h4>Topografía</h4></a>
+                        <a href="peritajes.html#arquitectura" class="peritaje-area-card"><h4>Arquitectura y DRO</h4></a>
+                        <a href="peritajes.html#valuacion" class="peritaje-area-card"><h4>Valuación Inmobiliaria</h4></a>
+                    </div>
+                    <a href="peritajes.html" class="btn-main" style="margin-top: 40px;">
+                        Ver detalle de disciplinas &rarr;
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="gold-separator"></div>
+
+    <!-- REALTY -->
+    <section id="inmobiliaria" class="realty">
+        <div class="section-num-deco" aria-hidden="true">07</div>
+        <div class="container">
+            <div class="realty-header reveal">
+                <div class="section-eyebrow">
+                    <div class="line"></div>
+                    <span>Servicios inmobiliarios</span>
+                </div>
+                <h2 class="section-title">Inmobiliaria <em>y administración</em></h2>
+                <p class="section-desc">Administramos, vendemos y rentamos inmuebles con respaldo jurídico y pericial.</p>
+            </div>
+            <div class="realty-grid">
+                <div class="realty-card reveal">
+                    <svg class="realty-icon-svg" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/><path d="M9 11h0M15 11h0"/></svg>
+                    <h3>Administración</h3>
+                    <p>Gestión integral de inmuebles: cobranza de rentas, mantenimiento, atención a inquilinos y reportes mensuales al propietario.</p>
+                </div>
+                <div class="realty-card reveal reveal-delay-1">
+                    <svg class="realty-icon-svg" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1z"/><circle cx="16" cy="15" r="1.2"/></svg>
+                    <h3>Venta</h3>
+                    <p>Asesoría en compraventa de inmuebles, valuación, revisión de documentos, contratos y acompañamiento en el proceso.</p>
+                </div>
+                <div class="realty-card reveal reveal-delay-2">
+                    <svg class="realty-icon-svg" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="1"/><path d="M8 7V4h8v3"/><path d="M3 13h18"/><path d="M11 16h2"/></svg>
+                    <h3>Renta</h3>
+                    <p>Publicación, filtrado de candidatos, contratos de arrendamiento, investigación y garantías para propietarios e inquilinos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="gold-separator"></div>
+
+    <!-- GESTORIA -->
+    <section id="gestoria" class="gestoria">
+        <div class="section-num-deco" aria-hidden="true">08</div>
+        <div class="container">
+            <div class="gestoria-header reveal">
+                <div class="section-eyebrow">
+                    <div class="line"></div>
+                    <span>Gestoría y trámites</span>
+                </div>
+                <h2 class="section-title">Trámites <em>administrativos</em></h2>
+                <p class="section-desc">Gestionamos tus trámites ante dependencias gubernamentales de manera ágil y segura.</p>
+            </div>
+            <div class="gestoria-grid">
+                <div class="gestoria-card reveal">
+                    <div class="gest-icon"><span>1</span></div>
+                    <h4>Actas del Registro Civil</h4>
+                    <p>Copias certificadas, correcciones y duplicados de actas de nacimiento, matrimonio y defunción.</p>
+                </div>
+                <div class="gestoria-card reveal reveal-delay-1">
+                    <div class="gest-icon"><span>2</span></div>
+                    <h4>Constancias y Certificados</h4>
+                    <p>Constancia de situación fiscal, RFC, CURP, certificados de no adeudo y antecedentes no penales.</p>
+                </div>
+                <div class="gestoria-card reveal reveal-delay-2">
+                    <div class="gest-icon"><span>3</span></div>
+                    <h4>Trámites Notariales</h4>
+                    <p>Poderes, testamentos, escrituras públicas, compraventas y constitución de sociedades.</p>
+                </div>
+                <div class="gestoria-card reveal reveal-delay-3">
+                    <div class="gest-icon"><span>4</span></div>
+                    <h4>Trámites en Alcaldías y Municipios</h4>
+                    <p>Licencias de construcción, uso de suelo, predial, agua y trámites ante el Instituto de la Vivienda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="gold-separator"></div>
+
+    <!-- PROCESS -->
+    <section id="proceso" class="process">
+        <div class="section-num-deco" aria-hidden="true">09</div>
+        <div class="container">
+            <div class="process-header reveal">
+                <div class="section-eyebrow">
+                    <div class="line"></div>
+                    <span>Cómo trabajamos</span>
+                </div>
+                <h2 class="section-title">Proceso <em>claro y directo</em></h2>
+                <p class="section-desc">Desde el primer contacto hasta la resolución de tu caso.</p>
+            </div>
+            <div class="process-timeline reveal">
+                <div class="process-step">
+                    <div class="step-icon"><span>1</span></div>
+                    <h4>Contacto</h4>
+                    <p>Nos escribes por WhatsApp con una breve descripción de tu caso o necesidad.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-icon"><span>2</span></div>
+                    <h4>Asesoría gratuita</h4>
+                    <p>Videollamada de 15 min sin costo para revisar tu situación y orientarte.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-icon"><span>3</span></div>
+                    <h4>Estrategia</h4>
+                    <p>Definimos el plan legal, pericial, inmobiliario o administrativo y te enviamos la cotización.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-icon"><span>4</span></div>
+                    <h4>Acción</h4>
+                    <p>Iniciamos el proceso. Te mantenemos informado en cada etapa hasta la conclusión.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COVERAGE -->
+    <section class="coverage">
+        <div class="section-num-deco" aria-hidden="true">10</div>
+        <div class="container">
+            <div class="coverage-header" style="text-align: center; margin-bottom: 60px;">
+                <div class="section-eyebrow" style="justify-content: center;">
+                    <div class="line"></div>
+                    <span>Cobertura</span>
+                </div>
+                <h2 class="section-title">Presencia <em>en:</em></h2>
+            </div>
+            <div class="coverage-grid reveal">
+                <div class="coverage-item">
+                    <div class="loc-icon"></div>
+                    <h4>Ciudad de México</h4>
+                    <p>Atención presencial y virtual</p>
+                </div>
+                <div class="coverage-item">
+                    <div class="loc-icon"></div>
+                    <h4>Estado de México</h4>
+                    <p>Cobertura en toda la entidad</p>
+                </div>
+                <div class="coverage-item">
+                    <div class="loc-icon"></div>
+                    <h4>Cuernavaca, Morelos</h4>
+                    <p>Atención en la zona metropolitana</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contacto" class="contact">
+        <div class="section-num-deco" aria-hidden="true">11</div>
+        <div class="container">
+            <div class="reveal">
+                <div class="section-eyebrow" style="justify-content: center;">
+                    <div class="line"></div>
+                    <span>Hablemos</span>
+                </div>
+                <h2 class="section-title">Contacto</h2>
+                <p class="contact-desc">
+                    La primera asesoría es completamente gratuita y sin compromiso.
+                    Cuéntanos que necesitas y te orientamos sobre tus opciones.
+                </p>
+            </div>
+
+            <div class="contact-grid">
+                <!-- Info -->
+                <div class="contact-info reveal">
+                    <h4>GC Consultores Jurídicos</h4>
+                    <div class="contact-info-item">
+                        <img src="logo-navbar.png" alt="" style="width: 36px; height: auto; display: block; flex-shrink: 0;">
+                        <div class="contact-info-text">
+                            <div class="contact-info-label">Ubicación</div>
+                            CDMX, Estado de México y Cuernavaca
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <img src="logo-navbar.png" alt="" style="width: 36px; height: auto; display: block; flex-shrink: 0;">
+                        <div class="contact-info-text">
+                            <div class="contact-info-label">WhatsApp</div>
+                            <a href="https://wa.me/5215570070069" style="color: var(--gris); text-decoration: none;" target="_blank">55 7007 0069</a>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <img src="logo-navbar.png" alt="" style="width: 36px; height: auto; display: block; flex-shrink: 0;">
+                        <div class="contact-info-text">
+                            <div class="contact-info-label">Correo</div>
+                            <a href="mailto:atencionaclientes@gcconsultoresjuridicos.com.mx" style="color: var(--gris); text-decoration: none;">atencionaclientes@gcconsultoresjuridicos.com.mx</a>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <img src="logo-navbar.png" alt="" style="width: 36px; height: auto; display: block; flex-shrink: 0;">
+                        <div class="contact-info-text">
+                            <div class="contact-info-label">Horario</div>
+                            Lunes a viernes, 9:00 a 18:00 h<br>Cita previa requerida
+                        </div>
+                    </div>
+                    <a href="https://wa.me/5215570070069" class="btn-main" target="_blank" style="margin-top: 16px;">
+                        Escribir por WhatsApp
+                    </a>
+                </div>
+
+                <!-- Formulario -->
+                <form id="contactForm" class="reveal reveal-delay-1" novalidate>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="fname">Nombre completo</label>
+                            <input type="text" id="fname" name="nombre" placeholder="Ej. María González" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="femail">Correo electrónico</label>
+                            <input type="email" id="femail" name="email" placeholder="su@correo.com" required />
+                        </div>
+                        <div class="form-group full">
+                            <label for="fasunto">Asunto</label>
+                            <select id="fasunto" name="asunto" required>
+                                <option value="" disabled selected>Seleccione el área de su consulta</option>
+                                <option>Derecho Civil</option>
+                                <option>Derecho Mercantil</option>
+                                <option>Derecho Familiar</option>
+                                <option>Derecho Penal</option>
+                                <option>Derecho Laboral</option>
+                                <option>Derecho Administrativo</option>
+                                <option>Peritajes</option>
+                                <option>Inmobiliaria</option>
+                                <option>Gestoría</option>
+                                <option>Otro asunto</option>
+                            </select>
+                        </div>
+                        <div class="form-group full">
+                            <label for="fmensaje">Descripción del asunto</label>
+                            <textarea id="fmensaje" name="mensaje" placeholder="Describa brevemente su situación jurídica" required></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="form-submit">Enviar por WhatsApp</button>
+                    <div class="form-success" id="formSuccess" role="alert">
+                        Se abrió WhatsApp con su mensaje listo para enviar. Si no se abrió automáticamente, escríbanos directamente al 55 7007 0069.
+                    </div>
+                    <p style="margin-top: 16px; font-size: 12px; color: var(--gris); line-height: 1.6;">
+                        Al enviar este formulario acepta nuestro
+                        <a href="aviso-privacidad.html" style="color: var(--dorado);">Aviso de Privacidad</a>.
+                        Sus datos solo se usan para atender su consulta.
+                    </p>
+                </form>
+            </div>
+
+            <div class="contact-footer" style="margin-top: 80px;">
+                <p><span class="name">GC Consultores Jurídicos</span></p>
+                <p style="margin-top: 8px;">Despacho Multidisciplinario de Abogados y Peritos</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer-full">
+        <div class="footer-inner">
+            <div>
+                <div class="footer-logo">GC Consultores Jurídicos</div>
+                <p class="footer-copy">&copy; 2026 &middot; Todos los derechos reservados &middot; CDMX &middot; Estado de México &middot; Cuernavaca</p>
+            </div>
+            <div class="footer-links">
+                <a href="aviso-privacidad.html">Aviso de Privacidad</a>
+            </div>
+            <div class="footer-social">
+                <a href="#" class="social-dot" title="LinkedIn" onclick="return false;">in</a>
+                <a href="#" class="social-dot" title="Facebook" onclick="return false;">f</a>
+                <a href="#" class="social-dot" title="Instagram" onclick="return false;">ig</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP FLOAT -->
+    <a href="https://wa.me/5215570070069" class="wa-float" target="_blank" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+
+    <script>
+        // Preloader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('preloader').classList.add('hidden');
+            }, 1200);
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.querySelector('.nav-links');
+        if (menuBtn && navLinks) {
+            menuBtn.addEventListener('click', () => {
+                const isOpen = navLinks.classList.toggle('active');
+                menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                menuBtn.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
+            });
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    menuBtn.setAttribute('aria-expanded', 'false');
+                    menuBtn.setAttribute('aria-label', 'Abrir menú');
+                });
+            });
+        }
+
+        // Scroll reveal
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        /* ===== FORMULARIO ===== */
+        const form = document.getElementById('contactForm');
+        const formSuccess = document.getElementById('formSuccess');
+        if (form) {
+            form.addEventListener('submit', e => {
+                e.preventDefault();
+                const required = form.querySelectorAll('[required]');
+                let valid = true;
+                required.forEach(el => {
+                    if (!el.value.trim()) {
+                        el.style.borderColor = '#c0392b';
+                        valid = false;
+                    } else {
+                        el.style.borderColor = '';
+                    }
+                });
+                if (!valid) return;
+                const nombre = document.getElementById('fname').value.trim();
+                const email = document.getElementById('femail').value.trim();
+                const asunto = document.getElementById('fasunto').value;
+                const mensaje = document.getElementById('fmensaje').value.trim();
+                const texto = 'Hola, mi nombre es ' + nombre + '.\n\n' +
+                    'Área de consulta: ' + asunto + '\n' +
+                    'Correo: ' + email + '\n\n' +
+                    'Descripción de mi asunto:\n' + mensaje;
+                window.open('https://wa.me/5215570070069?text=' + encodeURIComponent(texto), '_blank');
+                formSuccess.style.display = 'block';
+                form.reset();
+            });
+            form.querySelectorAll('input, textarea, select').forEach(el => {
+                el.addEventListener('input', () => { el.style.borderColor = ''; });
+            });
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peritajes Calificados | GC Consultores Jurídicos</title>
+    <meta name="description" content="Peritos calificados en grafoscopía, documentoscopía, dactiloscopía, criminalística, agrimensura, topografía, arquitectura, valuación de inmuebles y DRO. CDMX, Estado de México y Cuernavaca.">
+    <link rel="icon" type="image/png" href="logo-gc.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --azul-profundo: #070f1c;
+            --azul-oscuro: #0a1628;
+            --azul-medio: #1a365d;
+            --dorado: #c9a84c;
+            --dorado-claro: #e0c068;
+            --blanco: #f7f5f0;
+            --gris: #8a9ab0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: var(--azul-profundo);
+            color: var(--blanco);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        ::selection {
+            background: var(--dorado);
+            color: var(--azul-oscuro);
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            z-index: 1000;
+            padding: 0 40px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(7, 15, 28, 0.92);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            text-decoration: none;
+        }
+
+        .nav-logo img {
+            display: block;
+            height: 42px;
+            width: auto;
+        }
+
+        .nav-logo-mark {
+            width: 42px; height: 42px;
+            border: 1.5px solid var(--dorado);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-logo-mark span {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--dorado);
+            letter-spacing: 2px;
+        }
+
+        .nav-logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nav-logo-text .main {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--dorado);
+            letter-spacing: 3px;
+            line-height: 1;
+        }
+
+        .nav-logo-text .sub {
+            font-size: 8px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--gris);
+            margin-top: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+            padding: 8px 0;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover { opacity: 1; }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 50%;
+            width: 0; height: 1px;
+            background: var(--dorado);
+            transition: all 0.4s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover::after { width: 100%; }
+
+        .nav-cta {
+            padding: 10px 28px;
+            border: 1px solid var(--dorado);
+            color: var(--dorado);
+            text-decoration: none;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.4s;
+        }
+
+        .nav-cta:hover {
+            background: var(--dorado);
+            color: var(--azul-profundo);
+        }
+
+        .menu-btn {
+            display: none;
+            background: none; border: none;
+            color: var(--dorado);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 120px 40px 60px;
+            background: var(--azul-oscuro);
+        }
+
+        .hero-bg-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(201, 168, 76, 0.08);
+        }
+
+
+
+        .hero-content {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .hero-eyebrow .line {
+            width: 40px; height: 1px;
+            background: var(--dorado);
+        }
+
+        .hero-eyebrow span {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--dorado);
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(36px, 5vw, 56px);
+            font-weight: 300;
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .hero-title em {
+            color: var(--dorado);
+            font-weight: 600;
+            font-style: italic;
+        }
+
+        .hero-desc {
+            font-size: 16px;
+            color: var(--gris);
+            max-width: 560px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* ===== MENU DISCIPLINAS ===== */
+        .disciplinas-menu {
+            padding: 80px 0 40px;
+            background: var(--azul-profundo);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .disciplinas-menu-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+
+        .section-eyebrow .line {
+            width: 32px; height: 1px;
+            background: var(--dorado);
+        }
+
+        .section-eyebrow span {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--dorado);
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(32px, 4.5vw, 52px);
+            font-weight: 300;
+            line-height: 1.15;
+            margin-bottom: 24px;
+        }
+
+        .section-title em {
+            color: var(--dorado);
+            font-weight: 600;
+            font-style: italic;
+        }
+
+        .section-desc {
+            color: var(--gris);
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .menu-item {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(201, 168, 76, 0.08);
+            padding: 32px 24px;
+            text-align: center;
+            text-decoration: none;
+            color: var(--blanco);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--dorado), transparent);
+            transform: scaleX(0);
+            transition: transform 0.5s;
+        }
+
+        .menu-item:hover {
+            border-color: rgba(201, 168, 76, 0.25);
+            transform: translateY(-6px);
+            background: rgba(255,255,255,0.04);
+        }
+
+        .menu-item:hover::before {
+            transform: scaleX(1);
+        }
+
+        .menu-item .num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 13px;
+            color: var(--dorado);
+            letter-spacing: 3px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .menu-item h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--blanco);
+            margin-bottom: 8px;
+        }
+
+        .menu-item p {
+            font-size: 13px;
+            color: var(--gris);
+            line-height: 1.6;
+        }
+
+        /* ===== DETALLE DISCIPLINAS ===== */
+        .disciplina-detalle {
+            padding: 100px 0;
+            border-top: 1px solid rgba(201, 168, 76, 0.06);
+        }
+
+        .disciplina-detalle:nth-child(odd) {
+            background: var(--azul-oscuro);
+        }
+
+        .disciplina-detalle:nth-child(even) {
+            background: var(--azul-profundo);
+        }
+
+        .disciplina-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .disciplina-header {
+            position: sticky;
+            top: 100px;
+        }
+
+        .disciplina-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 72px;
+            font-weight: 300;
+            color: rgba(201, 168, 76, 0.12);
+            line-height: 1;
+            margin-bottom: 16px;
+        }
+
+        .disciplina-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 36px;
+            font-weight: 600;
+            color: var(--dorado);
+            margin-bottom: 20px;
+        }
+
+        .disciplina-header .tagline {
+            font-size: 16px;
+            color: var(--gris);
+            line-height: 1.7;
+        }
+
+        .disciplina-body h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--blanco);
+            margin: 32px 0 12px;
+        }
+
+        .disciplina-body h4:first-child {
+            margin-top: 0;
+        }
+
+        .disciplina-body p {
+            font-size: 15px;
+            color: var(--gris);
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+
+        .disciplina-body ul {
+            list-style: none;
+            margin: 16px 0;
+        }
+
+        .disciplina-body li {
+            font-size: 14px;
+            color: var(--blanco);
+            opacity: 0.8;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .disciplina-body li::before {
+            content: '';
+            width: 6px; height: 6px;
+            background: var(--dorado);
+            border-radius: 50%;
+            flex-shrink: 0;
+            margin-top: 8px;
+        }
+
+        .disciplina-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 32px;
+            background: var(--dorado);
+            color: var(--azul-profundo);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.4s;
+            margin-top: 24px;
+        }
+
+        .disciplina-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(201, 168, 76, 0.3);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #040a14;
+            padding: 30px 40px;
+            text-align: center;
+            border-top: 1px solid rgba(201, 168, 76, 0.06);
+        }
+
+        footer p {
+            font-size: 11px;
+            color: var(--gris);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .navbar { padding: 0 20px; }
+            .nav-links { display: none; }
+            .nav-cta { display: none; }
+            .menu-btn { display: block; }
+
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(7, 15, 28, 0.97);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+                padding: 12px 24px 20px;
+                gap: 4px;
+            }
+
+            .nav-links.active a {
+                padding: 12px 0;
+                font-size: 13px;
+            }
+
+            .hero { padding: 100px 20px 40px; }
+
+            .menu-grid { grid-template-columns: repeat(2, 1fr); }
+
+            .disciplina-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .disciplina-header {
+                position: static;
+            }
+
+            .container { padding: 0 24px; }
+        }
+
+        @media (max-width: 600px) {
+            .menu-grid { grid-template-columns: 1fr; }
+            .hero-title { font-size: 32px; }
+            .section-title { font-size: 28px; }
+            .disciplina-num { font-size: 56px; }
+            .disciplina-header h2 { font-size: 28px; }
+        }
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(2deg); }
+            66% { transform: translate(-20px, 20px) rotate(-1deg); }
+        }
+
+        /* ===== TEXTO JUSTIFICADO ===== */
+        .hero-desc,
+        .tagline,
+        .disciplina-body p,
+        .disciplina-body li {
+            text-align: justify;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="index.html" class="nav-logo">
+            <img src="logo-navbar.png" alt="GC" style="height: 42px; width: auto;">
+            <div class="nav-logo-text">
+                <span class="main">GC</span>
+                <span class="sub">Consultores Jurídicos</span>
+            </div>
+        </a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="index.html#servicios">Servicios</a></li>
+                <li><a href="index.html#equipo">Equipo</a></li>
+                <li><a href="index.html#peritaje">Peritaje</a></li>
+                <li><a href="index.html#inmobiliaria">Inmobiliaria</a></li>
+                <li><a href="index.html#gestoria">Gestoría</a></li>
+                <li><a href="index.html#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+        <a href="https://wa.me/5215570070069" class="nav-cta" target="_blank">WhatsApp</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">&#9776;</button>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bg-ring" style="width: 400px; height: 400px; top: -100px; right: -50px; animation: float 20s ease-in-out infinite;"></div>
+        <div class="hero-bg-ring" style="width: 300px; height: 300px; bottom: -50px; left: -50px; animation: float 15s ease-in-out infinite reverse;"></div>
+        <div class="hero-bg-ring" style="width: 200px; height: 200px; top: 40%; left: 60%; border-color: rgba(201, 168, 76, 0.05); animation: float 25s ease-in-out infinite;"></div>
+
+        <div class="hero-content">
+            <div class="hero-eyebrow">
+                <div class="line"></div>
+                <span>Peritajes calificados</span>
+                <div class="line"></div>
+            </div>
+            <h1 class="hero-title">Peritos calificados en <em>diversas disciplinas</em></h1>
+            <p class="hero-desc">
+                Contamos con peritos acreditados ante los Tribunales de la Ciudad de México, 
+                Estado de México y Morelos. Nuestros dictámenes tienen valor probatorio en 
+                cualquier juicio de estas jurisdicciones.
+            </p>
+        </div>
+    </section>
+
+    <!-- MENU DISCIPLINAS -->
+    <section class="disciplinas-menu">
+        <div style="position: absolute; top: -150px; right: -100px; width: 350px; height: 350px; border: 1px solid rgba(201, 168, 76, 0.06); border-radius: 50%; animation: float 25s ease-in-out infinite;"></div>
+        <div style="position: absolute; bottom: -100px; left: -80px; width: 250px; height: 250px; border: 1px solid rgba(201, 168, 76, 0.04); border-radius: 50%; animation: float 18s ease-in-out infinite reverse;"></div>
+        <div class="container">
+            <div class="disciplinas-menu-header">
+                <div class="section-eyebrow">
+                    <div class="line"></div>
+                    <span>Disciplinas</span>
+                    <div class="line"></div>
+                </div>
+                <h2 class="section-title">Nuestras <em>áreas de peritaje</em></h2>
+                <p class="section-desc">Selecciona una disciplina para conocer los servicios que ofrecemos.</p>
+            </div>
+
+            <div class="menu-grid">
+                <a href="#grafoscopia" class="menu-item">
+                    <span class="num">01</span>
+                    <h3>Grafoscopía</h3>
+                    <p>Autenticidad de firmas y documentos</p>
+                </a>
+                <a href="#documentoscopia" class="menu-item">
+                    <span class="num">02</span>
+                    <h3>Documentoscopía</h3>
+                    <p>Análisis de alteraciones y falsificaciones</p>
+                </a>
+                <a href="#dactiloscopia" class="menu-item">
+                    <span class="num">03</span>
+                    <h3>Dactiloscopía</h3>
+                    <p>Identificación por huellas dactilares</p>
+                </a>
+                <a href="#criminalistica" class="menu-item">
+                    <span class="num">04</span>
+                    <h3>Criminalística</h3>
+                    <p>Análisis de escena del crimen</p>
+                </a>
+                <a href="#agrimensura" class="menu-item">
+                    <span class="num">05</span>
+                    <h3>Agrimensura</h3>
+                    <p>Levantamientos y deslindes</p>
+                </a>
+                <a href="#topografia" class="menu-item">
+                    <span class="num">06</span>
+                    <h3>Topografía</h3>
+                    <p>Medición y representación de terrenos</p>
+                </a>
+                <a href="#arquitectura" class="menu-item">
+                    <span class="num">07</span>
+                    <h3>Arquitectura</h3>
+                    <p>Dictámenes estructurales y DRO</p>
+                </a>
+                <a href="#valuacion" class="menu-item">
+                    <span class="num">08</span>
+                    <h3>Valuación Inmobiliaria</h3>
+                    <p>Avalúos comerciales y judiciales</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- GRAFOSCOPIA -->
+    <section id="grafoscopia" class="disciplina-detalle">
+        <div class="container">
+            <div class="disciplina-grid">
+                <div class="disciplina-header">
+                    <div class="disciplina-num">01</div>
+                    <h2>Grafoscopía</h2>
+                    <p class="tagline">Dictámenes de autenticidad de firmas con valor probatorio ante los tribunales.</p>
+                </div>
+                <div class="disciplina-body">
+                    <h4>Qué es la grafoscopía</h4>
+                    <p>La grafoscopía es la disciplina forense que estudia la escritura para determinar su autenticidad. Un perito grafoscopista analiza los rasgos gráficos, la presión, la velocidad, la forma de las letras y otros elementos que hacen única la firma de cada persona.</p>
+
+                    <h4>Cuándo se requiere</h4>
+                    <ul>
+                        <li>Se niega la autenticidad de una firma en un contrato</li>
+                        <li>Se cuestiona un testamento o codicilo</li>
+                        <li>Un pagaré, cheque o carta poder es presentado con firma dudosa</li>
+                        <li>Se presenta un documento como apócrifo</li>
+                        <li>Se requiere prueba pericial en juicio civil, mercantil o penal</li>
+                    </ul>
+
+                    <h4>Qué aportamos</h4>
+                    <p>Dictamen pericial formal con metodología científica, fotografías comparativas y conclusiones claras que el juez puede valorar como prueba. Nuestro equipo pericial está acreditado en grafoscopía ante los tribunales de CDMX, Estado de México y Morelos.</p>
+
+                    <a href="https://wa.me/5215570070069" class="disciplina-cta" target="_blank">Solicitar dictamen</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOCUMENTOSCOPIA -->
+    <section id="documentoscopia" class="disciplina-detalle">
+        <div class="container">
+            <div class="disciplina-grid">
+                <div class="disciplina-header">
+                    <div class="disciplina-num">02</div>
+                    <h2>Documentoscopía</h2>
+                    <p class="tagline">Examen técnico de documentos para detectar alteraciones, falsificaciones y manipulaciones.</p>
+                </div>
+                <div class="disciplina-body">
+                    <h4>Qué es la documentoscopía</h4>
+                    <p>La documentoscopía analiza el documento en sí: el papel, la tinta, la impresión, las tachaduras, las superposiciones y cualquier indicio de que el documento fue alterado, reproducido o falsificado después de su creación.</p>
+
+                    <h4>Cuándo se requiere</h4>
+                    <ul>
+                        <li>Se sospecha que un documento fue alterado después de firmado</li>
+                        <li>Se presenta una copia como original</li>
+                        <li>Hay diferencias visuales entre páginas de un mismo documento</li>
+                        <li>Se detectan tachaduras, enmendaduras o añadidos sospechosos</li>
+                        <li>Se requiere determinar si un documento es original o reproducción</li>
+                    </ul>
+
+                    <h4>Qué aportamos</h4>
+                    <p>Análisis técnico detallado con lupa estereoscópica, luz ultravioleta y otros métodos de examen forense. El dictamen describe cada anomalía encontrada y su significado probatorio.</p>
+
+                    <a href="https://wa.me/5215570070069" class="disciplina-cta" target="_blank">Solicitar dictamen</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DACTILOSCOPIA -->
+    <section id="dactiloscopia" class="disciplina-detalle">
+        <div class="container">
+            <div class="disciplina-grid">
+                <div class="disciplina-header">
+                    <div class="disciplina-num">03</div>
+                    <h2>Dactiloscopía</h2>
+                    <p class="tagline">Identificación por huellas dactilares en documentos y escenas.</p>
+                </div>
+                <div class="disciplina-body">
+                    <h4>Qué es la dactiloscopía</h4>
+                    <p>La dactiloscopía es la disciplina que estudia las huellas dactilares para identificar personas. Las huellas papilares son únicas e inmutables, lo que las convierte en una de las pruebas más confiables en investigaciones.</p>
+
+                    <h4>Cuándo se requiere</h4>
+                    <ul>
+                        <li>Identificación de firmas o marcas dactilares en documentos</li>
+                        <li>Recolección y comparación de huellas en escena del crimen</li>
+                        <li>Verificación de identidad en procesos judiciales</li>
+                        <li>Análisis de impresiones papilares latentes</li>
+                    </ul>
+
+                    <h4>Qué aportamos</h4>
+                    <p>Recolección, preservación y análisis de impresiones dactilares con metodología forense estandarizada. Dictamen pericial con fotografías comparativas y conclusiones técnicas.</p>
+
+                    <a href="https://wa.me/5215570070069" class="disciplina-cta" target="_blank">Solicitar dictamen</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CRIMINALISTICA -->
+    <section id="criminalistica" class="disciplina-detalle">
+        <div class="container">
+            <div class="disciplina-grid">
+                <div class="disciplina-header">
+                    <div class="disciplina-num">04</div>
+                    <h2>Criminalística</h2>
+                    <p class="tagline">Análisis de escena del crimen, balística y examinación de vestigios.</p>
+                </div>
+                <div class="disciplina-body">
+                    <h4>Qué es la criminalística</h4>
+                    <p>La criminalística aplica métodos científicos al estudio de los delitos. Incluye el análisis de la escena del crimen, la recolección de evidencia física, la balística, la trazología y otros campos forenses.</p>
+
+                    <h4>Cuándo se requiere</h4>
+                    <ul>
+                        <li>Peritaje en escena del delito o incidente</li>
+                        <li>Análisis balístico de proyectiles y armas de fuego</li>
+                        <li>Examinación de vestigios (sangre, pelo, fibras, vidrio)</li>
+                        <li>Reconstrucción de hechos en investigaciones</li>
+                        <li>Dictamen pericial en procesos penales</li>
+                    </ul>
+
+                    <h4>Qué aportamos</h4>
+                    <p>Levantamiento técnico de escena, documentación fotográfica, recolección de evidencia bajo cadena de custodia y dictamen pericial con conclusiones fundamentadas.</p>
+
+                    <a href="https://wa.me/5215570070069" class="disciplina-cta" target="_blank">Solicitar dictamen</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AGRIMENSURA -->
+    <section id="agrimensura" class="disciplina-detalle">
+        <div class="container">
+            <div class="disciplina-grid">
+                <div class="disciplina-header">
+                    <div class="disciplina-num">05</div>
+                    <h2>Agrimensura</h2>
+                    <p class="tagline">Levantamientos topográficos, deslinde de predios y dictámenes de linderos.</p>
+                </div>
+                <div class="disciplina-body">
+                    <h4>Qué es la agrimensura</h4>
+                    <p>La agrimensura es la disciplina que mide, divide y define los límites de los predios. Un perito agrimensor determina con precisión los linderos de una propiedad, lo cual es fundamental en disputas territoriales, compraventas y herencias.</p>
+
+                    <h4>Cuándo se requiere</h4>
+                    <ul>
+                        <li>Disputa de límites con el predio vecino</li>
+                        <li>Compraventa de terrenos rurales o urbanos</li>
+                        <li>División de herencia entre copropietarios</li>
+                        <li>Regularización de predios ante el RPP</li>
+                        <li>Juicios de usucapión o prescripción adquisitiva</li>
+                    </ul>
+
+                    <h4>Qué aportamos</h4>
+                    <p>Levantamiento topográfico con equipo de precisión, croquis planimétrico, dictamen pericial de linderos y asesoría para regularización de predios.</p>
+
+                    <a href="https://wa.me/5215570070069" class="disciplina-cta" target="_blank">Solicitar dictamen</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOPOGRAFIA -->
+    <section id="topografia" class="disciplina-detalle">
+        <div class="container">
+            <div class="disciplina-grid">
+                <div class="disciplina-header">
+                    <div class="disciplina-num">06</div>
+                    <h2>Topografía</h2>
+                    <p class="tagline">Medición y representación gráfica de terrenos para proyectos y litigios.</p>
+                </div>
+                <div class="disciplina-body">
+                    <h4>Qué es la topografía aplicada al derecho</h4>
+                    <p>La topografía forense o jurídica mide y representa terrenos para fines legales. Va más allá de la simple medición: documenta la configuración física del terreno para respaldar argumentos en juicio o proyectos de desarrollo.</p>
+
+                    <h4>Cuándo se requiere</h4>
+                    <ul>
+                        <li>Documentación de área real de un predio en litigio</li>
+                        <li>Levantamiento altimétrico para proyectos de construcción</li>
+                        <li>Replanteo de lotes en fraccionamientos</li>
+                        <li>Verificación de áreas catastrales vs. reales</li>
+                        <li>Dictamen en juicios de propiedad o posesión</li>
+                    </ul>
+
+                    <h4>Qué aportamos</h4>
+                    <p>Levantamiento topográfico completo con estación total, plano digital, cálculo de áreas y volúmenes, y dictamen pericial con respaldo técnico.</p>
+
+                    <a href="https://wa.me/5215570070069" class="disciplina-cta" target="_blank">Solicitar dictamen</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ARQUITECTURA Y DRO -->
+    <section id="arquitectura" class="disciplina-detalle">
+        <div class="container">
+            <div class="disciplina-grid">
+                <div class="disciplina-header">
+                    <div class="disciplina-num">07</div>
+                    <h2>Arquitectura y DRO</h2>
+                    <p class="tagline">Dictámenes estructurales, supervisión de obra y trámites de Director Responsable de Obra.</p>
+                </div>
+                <div class="disciplina-body">
+                    <h4>Dictámenes estructurales y de obra</h4>
+                    <p>El perito arquitecto evalúa la integridad estructural de edificios, detecta fallas de construcción, documenta avances de obra y emite dictámenes que sirven como prueba en litigios de construcción, arrendamiento o compraventa.</p>
+
+                    <h4>Director Responsable de Obra (DRO)</h4>
+                    <p>Contamos con arquitectos registrados como DRO ante las autoridades de la Ciudad de México y el Estado de México. Esto permite:</p>
+                    <ul>
+                        <li>Trámite de licencias de construcción</li>
+                        <li>Supervisión y vigilancia de obra</li>
+                        <li>Elaboración de planos arquitectónicos estructurales</li>
+                        <li>Dictamen de seguridad estructural</li>
+                        <li>Trámite de aviso de terminación de obra</li>
+                    </ul>
+
+                    <h4>Cuándo se requiere un dictamen de arquitectura</h4>
+                    <ul>
+                        <li>Grietas, asentamientos o fallas estructurales en un inmueble</li>
+                        <li>Disputa por defectos constructivos en compraventa</li>
+                        <li>Juicio por incumplimiento de contrato de obra</li>
+                        <li>Requerimiento de regularización de construcción</li>
+                        <li>Dictamen de seguridad para seguros o créditos hipotecarios</li>
+                    </ul>
+
+                    <a href="https://wa.me/5215570070069" class="disciplina-cta" target="_blank">Solicitar dictamen</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VALUACION INMOBILIARIA -->
+    <section id="valuacion" class="disciplina-detalle">
+        <div class="container">
+            <div class="disciplina-grid">
+                <div class="disciplina-header">
+                    <div class="disciplina-num">08</div>
+                    <h2>Valuación Inmobiliaria</h2>
+                    <p class="tagline">Avalúos comerciales, catastrales y judiciales de inmuebles.</p>
+                </div>
+                <div class="disciplina-body">
+                    <h4>Tipos de avalúo que realizamos</h4>
+
+                    <h4>Avalúo comercial</h4>
+                    <p>Determina el valor de mercado de un inmueble en condiciones normales de compraventa. Es el más solicitado para negociaciones privadas, toma de decisiones de inversión y referencia de precios.</p>
+
+                    <h4>Avalúo catastral</h4>
+                    <p>Estima el valor del predio con fines fiscales y catastrales. Se utiliza para regularizar el pago de predial, trámites ante el Registro Público de la Propiedad y declaraciones ante autoridades.</p>
+
+                    <h4>Avalúo judicial</h4>
+                    <p>Dictamen pericial con valor probatorio ante tribunales. Se requiere en juicios de división de bienes, herencias, ejecución hipotecaria, expropiación, daños y perjuicios por afectación a la propiedad.</p>
+
+                    <h4>Cuándo se requiere</h4>
+                    <ul>
+                        <li>Compraventa de inmueble y se requiere certeza del precio</li>
+                        <li>Juicio de partición de herencia</li>
+                        <li>Divorcio con bienes muebles e inmuebles</li>
+                        <li>Crédito hipotecario o refaccionario</li>
+                        <li>Expropiación o daños a la propiedad</li>
+                        <li>Regularización catastral y pago de predial</li>
+                    </ul>
+
+                    <h4>Metodología</h4>
+                    <p>Utilizamos los tres métodos de valuación: comparativo de mercado, de costos y de rentas. Cada dictamen incluye fotografías, análisis de zona, comparables, cálculo y conclusiones justificadas.</p>
+
+                    <a href="https://wa.me/5215570070069" class="disciplina-cta" target="_blank">Solicitar avalúo</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>GC Consultores Jurídicos &middot; CDMX &middot; Estado de México &middot; Cuernavaca</p>
+        <p style="margin-top: 10px;">
+            <a href="aviso-privacidad.html" style="color: var(--dorado); text-decoration: none;">Aviso de Privacidad</a>
+            &nbsp;&middot;&nbsp;
+            <a href="index.html" style="color: var(--gris); text-decoration: none;">Volver al inicio</a>
+        </p>
+    </footer>
+
+    <script>
+        // Mobile menu
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.querySelector('.nav-links');
+        if (menuBtn && navLinks) {
+            menuBtn.addEventListener('click', () => {
+                const isOpen = navLinks.classList.toggle('active');
+                menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                menuBtn.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
+            });
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    menuBtn.setAttribute('aria-expanded', 'false');
+                    menuBtn.setAttribute('aria-label', 'Abrir menú');
+                });
+            });
+        }
+    </script>
+
+</body>
+</html>
