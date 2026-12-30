@@ -2417,16 +2417,18 @@
                             <label for="fmensaje">Descripción del asunto</label>
                             <textarea id="fmensaje" name="mensaje" placeholder="Describa brevemente su situación jurídica" required></textarea>
                         </div>
+                    <div class="form-group full" style="font-size: 12px; color: var(--gris); line-height: 1.6;">
+                            <p><strong>Aviso de privacidad simplificado.</strong> Responsable: Lic. José Gerardo Cañas Aguilar (GC Consultores Jurídicos), Av. Coyoacán 635, Col. Del Valle, Benito Juárez, C.P. 03100, Ciudad de México. Datos: nombre, correo, teléfono o WhatsApp, área y descripción de su asunto; no incluya datos sensibles. Finalidades: atender su consulta, cotizar y prestar los servicios que contrate; el envío de publicidad requiere su consentimiento expreso. Para limitar el uso o divulgación de sus datos escriba a atencionaclientes@gcconsultoresjuridicos.com.mx. Consulte el <a href="aviso-privacidad.html" style="color: var(--dorado);">Aviso de Privacidad integral</a>.</p>
+                            <label for="fconsent" style="display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; text-transform: none; letter-spacing: normal; font-size: 12px; font-weight: 400; color: var(--blanco);">
+                                <input type="checkbox" id="fconsent" required style="appearance: auto; width: 18px; height: 18px; flex: none; padding: 0; margin-top: 1px; accent-color: var(--dorado);" />
+                                <span>He leído el Aviso de Privacidad y consiento el tratamiento de mis datos, incluidos los patrimoniales o financieros que proporcione, para atender mi consulta.</span>
+                            </label>
+                        </div>
                     </div>
                     <button type="submit" class="form-submit">Enviar por WhatsApp</button>
                     <div class="form-success" id="formSuccess" role="alert">
                         Se abrió WhatsApp con su mensaje listo para enviar. Si no se abrió automáticamente, escríbanos directamente al 55 7007 0069.
                     </div>
-                    <p style="margin-top: 16px; font-size: 12px; color: var(--gris); line-height: 1.6;">
-                        Al enviar este formulario acepta nuestro
-                        <a href="aviso-privacidad.html" style="color: var(--dorado);">Aviso de Privacidad</a>.
-                        Sus datos solo se usan para atender su consulta.
-                    </p>
                 </form>
             </div>
 
@@ -2512,7 +2514,8 @@
                 const required = form.querySelectorAll('[required]');
                 let valid = true;
                 required.forEach(el => {
-                    if (!el.value.trim()) {
+                    if (el.type === 'checkbox' ? !el.checked : !el.value.trim()) {
+                        el.parentElement.style.outline = el.type === 'checkbox' ? '1px solid #c0392b' : '';
                         el.style.borderColor = '#c0392b';
                         valid = false;
                     } else {
@@ -2527,13 +2530,17 @@
                 const texto = 'Hola, mi nombre es ' + nombre + '.\n\n' +
                     'Área de consulta: ' + asunto + '\n' +
                     'Correo: ' + email + '\n\n' +
-                    'Descripción de mi asunto:\n' + mensaje;
+                    'Descripción de mi asunto:\n' + mensaje + '\n\n' +
+                    'He leído el Aviso de Privacidad y consiento el tratamiento de mis datos para atender mi consulta.';
                 window.open('https://wa.me/5215570070069?text=' + encodeURIComponent(texto), '_blank');
                 formSuccess.style.display = 'block';
                 form.reset();
             });
             form.querySelectorAll('input, textarea, select').forEach(el => {
-                el.addEventListener('input', () => { el.style.borderColor = ''; });
+                el.addEventListener('input', () => {
+                    el.style.borderColor = '';
+                    if (el.type === 'checkbox') el.parentElement.style.outline = '';
+                });
             });
         }
     </script>
