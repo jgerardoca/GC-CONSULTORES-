@@ -1839,9 +1839,14 @@
         }
 
         @media (max-width: 900px) {
-            .contact-grid { grid-template-columns: 1fr; }
-            .form-grid { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: minmax(0, 1fr); }
+            .form-grid { grid-template-columns: minmax(0, 1fr); }
+            .form-group input, .form-group select, .form-group textarea { min-width: 0; max-width: 100%; }
+            .contact-grid > * { min-width: 0; }
             .about-photo-wrap { max-width: 220px; }
+        }
+        @media (min-width: 601px) {
+            .footer-inner { padding-right: 80px; }
         }
         @media (max-width: 600px) {
             .footer-inner { flex-direction: column; text-align: center; }
@@ -1857,6 +1862,16 @@
             text-align: justify;
         }
     </style>
+    <link rel="canonical" href="https://gcconsultoresjuridicos.com.mx/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="GC Consultores Jurídicos">
+    <meta property="og:title" content="GC Consultores Jurídicos | Despacho Multidisciplinario">
+    <meta property="og:description" content="Despacho de abogados multidisciplinario especializado en derecho civil, mercantil, familiar, peritajes, servicios inmobiliarios y gestoría. CDMX, Estado de México y Cuernavaca.">
+    <meta property="og:url" content="https://gcconsultoresjuridicos.com.mx/">
+    <meta property="og:image" content="https://gcconsultoresjuridicos.com.mx/logo-transparente.png">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LegalService", "name": "GC Consultores Jurídicos", "url": "https://gcconsultoresjuridicos.com.mx/", "description": "Despacho de abogados multidisciplinario especializado en derecho civil, mercantil, familiar, peritajes, servicios inmobiliarios y gestoría. CDMX, Estado de México y Cuernavaca.", "logo": "https://gcconsultoresjuridicos.com.mx/logo-transparente.png", "image": "https://gcconsultoresjuridicos.com.mx/logo-transparente.png", "telephone": "+52 55 7007 0069", "email": "atencionaclientes@gcconsultoresjuridicos.com.mx", "areaServed": ["Ciudad de México", "Estado de México", "Cuernavaca, Morelos"], "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "18:00"}}</script>
 </head>
 <body>
 
@@ -2155,8 +2170,7 @@
                     </p>
                     <p class="section-desc" style="margin-top: 12px;">
                         Contamos con peritos acreditados ante los Tribunales de la Ciudad de México,
-                        Estado de México y Morelos. Nuestros dictámenes tienen valor probatorio en
-                        cualquier juicio de estas jurisdicciones.
+                        Estado de México y Morelos. Elaboramos dictámenes para ser ofrecidos como prueba pericial en juicios de estas jurisdicciones; su valoración corresponde al juzgador en cada caso.
                     </p>
                     <div class="peritaje-areas">
                         <a href="peritajes.html#grafoscopia" class="peritaje-area-card"><h4>Grafoscopía</h4></a>
@@ -2331,7 +2345,7 @@
                 <h2 class="section-title">Contacto</h2>
                 <p class="contact-desc">
                     La primera asesoría es completamente gratuita y sin compromiso.
-                    Cuéntanos que necesitas y te orientamos sobre tus opciones.
+                    Cuéntanos qué necesitas y te orientamos sobre tus opciones.
                 </p>
             </div>
 
@@ -2432,11 +2446,6 @@
             </div>
             <div class="footer-links">
                 <a href="aviso-privacidad.html">Aviso de Privacidad</a>
-            </div>
-            <div class="footer-social">
-                <a href="#" class="social-dot" title="LinkedIn" onclick="return false;">in</a>
-                <a href="#" class="social-dot" title="Facebook" onclick="return false;">f</a>
-                <a href="#" class="social-dot" title="Instagram" onclick="return false;">ig</a>
             </div>
         </div>
     </footer>
