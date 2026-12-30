@@ -1,6 +1,6 @@
 /* Lista de inmuebles. Para publicar uno, copie el bloque de ejemplo dentro
    de los corchetes (sin los signos de comentario) y complete sus datos.
-   operacion: "Venta" o "Renta". fotos, ubicacion y enlace son opcionales.
+   operacion: "Venta" o "Renta". fotos, ubicacion, mapa y enlace son opcionales.
    La primera foto es la principal.
 
    {
@@ -18,6 +18,7 @@ const INMUEBLES = [
         operacion: "Venta",
         titulo: "Edificio de dos niveles",
         precio: "$3,500,000.00 MXN",
+        mapa: "https://www.google.com/maps/search/?api=1&query=19.864739,-98.920695",
         ubicacion: "",
         descripcion: "Fachada con portón de acceso y cortina metálica. En el interior, pasillo de acceso y escalera al nivel superior.",
         fotos: [

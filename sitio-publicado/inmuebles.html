@@ -526,6 +526,11 @@
                 wa.href = 'https://wa.me/5215570070069?text=' + encodeURIComponent('Hola, me interesa el inmueble: ' + i.titulo);
                 wa.target = '_blank'; wa.rel = 'noopener';
                 info.append(wa);
+                if (i.mapa) {
+                    const m = nodo('a', 'Ver ubicación en Google Maps');
+                    m.href = i.mapa; m.target = '_blank'; m.rel = 'noopener';
+                    info.append(m);
+                }
                 if (i.enlace) {
                     const l = nodo('a', 'Ver anuncio completo');
                     l.href = i.enlace; l.target = '_blank'; l.rel = 'noopener';
