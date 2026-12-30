@@ -19,7 +19,7 @@ const INMUEBLES = [
         titulo: "Edificio de dos niveles",
         precio: "$3,500,000.00 MXN",
         mapa: "https://www.google.com/maps/search/?api=1&query=19.864739,-98.920695",
-        ubicacion: "",
+        ubicacion: "Colonia El Nuevo Cid, Tizayuca, Hidalgo",
         descripcion: "Fachada con portón de acceso y cortina metálica. En el interior, pasillo de acceso y escalera al nivel superior.",
         fotos: [
             { src: "fotos/edificio-fachada-lateral.webp", nota: "Fachada" },
