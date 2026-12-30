@@ -17,7 +17,7 @@ const INMUEBLES = [
     {
         operacion: "Venta",
         titulo: "Edificio de dos niveles",
-        precio: "Precio a consultar",
+        precio: "$3,500,000.00 MXN",
         ubicacion: "",
         descripcion: "Fachada con portón de acceso y cortina metálica. En el interior, pasillo de acceso y escalera al nivel superior.",
         fotos: [
