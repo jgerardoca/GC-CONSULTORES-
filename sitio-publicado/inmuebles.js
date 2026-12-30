@@ -1,6 +1,7 @@
 /* Lista de inmuebles. Para publicar uno, copie el bloque de ejemplo dentro
    de los corchetes (sin los signos de comentario) y complete sus datos.
-   operacion: "Venta" o "Renta". foto y enlace son opcionales.
+   operacion: "Venta" o "Renta". fotos, ubicacion y enlace son opcionales.
+   La primera foto es la principal.
 
    {
      operacion: "Venta",
@@ -8,9 +9,25 @@
      precio: "",
      ubicacion: "",
      descripcion: "",
-     foto: "fotos/nombre-de-la-foto.jpg",
+     fotos: [ { src: "fotos/nombre-de-la-foto.jpg", nota: "Fachada" } ],
      enlace: ""
    },
 */
 const INMUEBLES = [
+    {
+        operacion: "Venta",
+        titulo: "Edificio de dos niveles",
+        precio: "Precio a consultar",
+        ubicacion: "",
+        descripcion: "Fachada con portón de acceso y cortina metálica. En el interior, pasillo de acceso y escalera al nivel superior.",
+        fotos: [
+            { src: "fotos/edificio-fachada-lateral.webp", nota: "Fachada" },
+            { src: "fotos/edificio-fachada-frente.webp", nota: "Fachada, vista de frente" },
+            { src: "fotos/edificio-acceso.webp", nota: "Pasillo de acceso" },
+            { src: "fotos/edificio-escalera.webp", nota: "Escalera" },
+            { src: "fotos/edificio-pasillo.webp", nota: "Pasillo interior" },
+            { src: "fotos/edificio-propuesta-remodelacion.webp", nota: "Imagen ilustrativa de una posible remodelación. No representa el estado actual del inmueble ni está incluida en la oferta." }
+        ],
+        enlace: "https://inmueble.mercadolibre.com.mx/MLM-4051318047-edificio-_JM"
+    }
 ];

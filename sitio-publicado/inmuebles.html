@@ -375,6 +375,12 @@
         .ficha { border: 1px solid rgba(201,168,76,0.2); background: var(--azul-oscuro); display: flex; flex-direction: column; }
         .ficha img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
         .ficha div { padding: 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+        .ficha > img { object-fit: contain; background: #000; }
+        .ficha .nota { padding: 8px 20px; font-size: 12px; color: var(--gris); }
+        .ficha .tira { flex-direction: row; flex-wrap: wrap; padding: 0 20px; flex: none; }
+        .ficha .tira button { width: 56px; height: 42px; padding: 0; border: 2px solid transparent; background: none; cursor: pointer; }
+        .ficha .tira button[aria-pressed="true"] { border-color: var(--dorado); }
+        .ficha .tira img { width: 100%; height: 100%; object-fit: cover; }
         .ficha .precio { color: var(--dorado); font-size: 20px; }
         .ficha a { color: var(--dorado); }
         @media (max-width: 1280px) {
@@ -496,14 +502,26 @@
             const filtrados = INMUEBLES.filter(i => !op || i.operacion === op);
             lista.replaceChildren(...filtrados.map(i => {
                 const ficha = nodo('article', '', 'ficha');
-                if (i.foto) {
+                if (i.fotos && i.fotos.length) {
                     const img = nodo('img');
-                    img.src = i.foto; img.alt = i.titulo; img.loading = 'lazy';
-                    ficha.append(img);
+                    const nota = nodo('p', '', 'nota');
+                    const tira = nodo('div', '', 'tira');
+                    img.loading = 'lazy';
+                    const ver = (f, boton) => {
+                        img.src = f.src; img.alt = i.titulo + ': ' + f.nota; nota.textContent = f.nota;
+                        tira.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === boton));
+                    };
+                    i.fotos.forEach(f => {
+                        const boton = nodo('button'); boton.type = 'button'; boton.setAttribute('aria-label', f.nota);
+                        const mini = nodo('img'); mini.src = f.src; mini.alt = ''; mini.loading = 'lazy';
+                        boton.append(mini); boton.addEventListener('click', () => ver(f, boton)); tira.append(boton);
+                    });
+                    ficha.append(img, nota, tira);
+                    ver(i.fotos[0], tira.firstChild);
                 }
                 const info = nodo('div');
                 info.append(nodo('span', 'En ' + i.operacion.toLowerCase()), nodo('h3', i.titulo),
-                    nodo('span', i.precio, 'precio'), nodo('span', i.ubicacion), nodo('p', i.descripcion));
+                    nodo('span', i.precio, 'precio'), ...(i.ubicacion ? [nodo('span', i.ubicacion)] : []), nodo('p', i.descripcion));
                 const wa = nodo('a', 'Pedir informes por WhatsApp');
                 wa.href = 'https://wa.me/5215570070069?text=' + encodeURIComponent('Hola, me interesa el inmueble: ' + i.titulo);
                 wa.target = '_blank'; wa.rel = 'noopener';
