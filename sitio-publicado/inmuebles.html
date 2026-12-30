@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inmuebles en Venta y Renta | GC Consultores Jurídicos</title>
+    <meta name="description" content="Inmuebles en venta y renta ofrecidos por GC Consultores Jurídicos, con respaldo jurídico. CDMX, Estado de México y Cuernavaca.">
+    <link rel="icon" type="image/png" href="logo-gc.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --azul-profundo: #070f1c;
+            --azul-oscuro: #0a1628;
+            --azul-medio: #1a365d;
+            --dorado: #c9a84c;
+            --dorado-claro: #e0c068;
+            --blanco: #f7f5f0;
+            --gris: #8a9ab0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: var(--azul-profundo);
+            color: var(--blanco);
+            overflow-x: hidden;
+            line-height: 1.75;
+        }
+
+        ::selection {
+            background: var(--dorado);
+            color: var(--azul-oscuro);
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            z-index: 1000;
+            padding: 0 40px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(7, 15, 28, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            text-decoration: none;
+        }
+
+        .nav-logo img {
+            display: block;
+            height: 42px;
+            width: auto;
+        }
+
+        .nav-logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nav-logo-text .main {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--dorado);
+            letter-spacing: 3px;
+            line-height: 1;
+        }
+
+        .nav-logo-text .sub {
+            font-size: 8px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--gris);
+            margin-top: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+            padding: 8px 0;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover { opacity: 1; }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 50%;
+            width: 0; height: 1px;
+            background: var(--dorado);
+            transition: all 0.4s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover::after { width: 100%; }
+
+        .nav-cta {
+            padding: 10px 28px;
+            border: 1px solid var(--dorado);
+            color: var(--dorado);
+            text-decoration: none;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.4s;
+        }
+
+        .nav-cta:hover {
+            background: var(--dorado);
+            color: var(--azul-profundo);
+        }
+
+        .menu-btn {
+            display: none;
+            background: none; border: none;
+            color: var(--dorado);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            padding: 160px 40px 80px;
+            background: var(--azul-oscuro);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .hero-bg-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(201, 168, 76, 0.08);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .hero-eyebrow .line {
+            width: 40px; height: 1px;
+            background: var(--dorado);
+        }
+
+        .hero-eyebrow span {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--dorado);
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(36px, 5vw, 56px);
+            font-weight: 300;
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .hero-title em {
+            color: var(--dorado);
+            font-weight: 600;
+            font-style: italic;
+        }
+
+        .hero-desc {
+            font-size: 14px;
+            color: var(--gris);
+        }
+
+        /* ===== CONTENT ===== */
+        .container {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 70px 40px 100px;
+        }
+
+        h2.section {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 26px;
+            font-weight: 600;
+            color: var(--dorado-claro);
+            margin-top: 48px;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+        }
+
+        p {
+            margin-bottom: 14px;
+            font-size: 15.5px;
+            color: var(--blanco);
+            text-align: justify;
+        }
+        p.muted { color: var(--gris); font-size: 13px; }
+
+        ul { margin: 0 0 16px 22px; }
+        li {
+            margin-bottom: 8px;
+            font-size: 15.5px;
+            text-align: justify;
+        }
+
+        strong { color: var(--dorado-claro); font-weight: 500; }
+
+        .box {
+            background: rgba(201, 168, 76, 0.06);
+            border: 1px solid rgba(201, 168, 76, 0.18);
+            padding: 20px 24px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .box::before,
+        .box::after {
+            content: '';
+            position: absolute;
+            width: 16px; height: 16px;
+            border-color: var(--dorado);
+            border-style: solid;
+        }
+
+        .box::before {
+            top: -1px; left: -1px;
+            border-width: 1px 0 0 1px;
+        }
+
+        .box::after {
+            bottom: -1px; right: -1px;
+            border-width: 0 1px 1px 0;
+        }
+
+        table.data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0 24px;
+            font-size: 14.5px;
+        }
+
+        table.data-table th, table.data-table td {
+            text-align: left;
+            padding: 10px 14px;
+            border: 1px solid rgba(201, 168, 76, 0.15);
+        }
+
+        table.data-table th {
+            color: var(--dorado);
+            font-weight: 500;
+            background: rgba(201, 168, 76, 0.06);
+        }
+
+        a.inline { color: var(--dorado-claro); }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #040a14;
+            padding: 30px 40px;
+            text-align: center;
+            border-top: 1px solid rgba(201, 168, 76, 0.06);
+        }
+
+        footer p {
+            font-size: 11px;
+            color: var(--gris);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        footer a {
+            color: var(--dorado);
+            text-decoration: none;
+        }
+
+        /* ===== WHATSAPP FLOAT ===== */
+        .wa-float {
+            position: fixed;
+            bottom: 30px; right: 30px;
+            width: 60px; height: 60px;
+            background: #128c7e;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            box-shadow: 0 4px 20px rgba(18, 140, 126, 0.4);
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .wa-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 30px rgba(18, 140, 126, 0.5);
+        }
+
+        .wa-float svg {
+            width: 28px; height: 28px;
+            fill: white;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .navbar { padding: 0 20px; }
+            .nav-links { display: none; }
+            .nav-cta { display: none; }
+            .menu-btn { display: block; }
+
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(7, 15, 28, 0.97);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+                padding: 12px 24px 20px;
+                gap: 4px;
+            }
+
+            .nav-links.active a {
+                padding: 12px 0;
+                font-size: 13px;
+            }
+
+            .hero { padding: 130px 20px 60px; }
+            .container { padding: 50px 24px 80px; }
+        }
+
+        @media (max-width: 600px) {
+            .hero-title { font-size: 32px; }
+        }
+        .filtros { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; }
+        .filtros button { background: none; border: 1px solid var(--dorado); color: var(--dorado); padding: 10px 24px; font: inherit; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; }
+        .filtros button[aria-pressed="true"] { background: var(--dorado); color: var(--azul-profundo); }
+        .lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 24px; }
+        .ficha { border: 1px solid rgba(201,168,76,0.2); background: var(--azul-oscuro); display: flex; flex-direction: column; }
+        .ficha img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+        .ficha div { padding: 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+        .ficha .precio { color: var(--dorado); font-size: 20px; }
+        .ficha a { color: var(--dorado); }
+        @media (max-width: 1280px) {
+            .nav-links { display: none; }
+            .nav-cta { display: none; }
+            .menu-btn { display: block; }
+            .nav-links.active { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: rgba(7, 15, 28, 0.97); border-bottom: 1px solid rgba(201, 168, 76, 0.15); padding: 12px 24px 20px; gap: 4px; }
+            .nav-links.active a { padding: 12px 0; font-size: 13px; }
+        }
+    </style>
+    <link rel="canonical" href="https://gcconsultoresjuridicos.com.mx/inmuebles.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="GC Consultores Jurídicos">
+    <meta property="og:title" content="Inmuebles en Venta y Renta | GC Consultores Jurídicos">
+    <meta property="og:description" content="Inmuebles en venta y renta ofrecidos por GC Consultores Jurídicos, con respaldo jurídico. CDMX, Estado de México y Cuernavaca.">
+    <meta property="og:url" content="https://gcconsultoresjuridicos.com.mx/inmuebles.html">
+    <meta property="og:image" content="https://gcconsultoresjuridicos.com.mx/logo-transparente.png">
+    <meta name="twitter:card" content="summary">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="index.html" class="nav-logo">
+            <img src="logo-navbar.png" alt="GC" style="height: 42px; width: auto;">
+            <div class="nav-logo-text">
+                <span class="main">GC</span>
+                <span class="sub">Consultores Jurídicos</span>
+            </div>
+        </a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="index.html#servicios">Servicios</a></li>
+                <li><a href="index.html#equipo">Equipo</a></li>
+                <li><a href="index.html#peritaje">Peritaje</a></li>
+                <li><a href="index.html#inmobiliaria">Inmobiliaria</a></li>
+                <li><a href="inmuebles.html">Propiedades</a></li>
+                <li><a href="index.html#gestoria">Gestoría</a></li>
+                <li><a href="index.html#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+        <a href="https://wa.me/5215570070069" class="nav-cta" target="_blank">WhatsApp</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">&#9776;</button>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bg-ring" style="width: 400px; height: 400px; top: -150px; right: -100px;"></div>
+        <div class="hero-bg-ring" style="width: 300px; height: 300px; bottom: -100px; left: -80px;"></div>
+        <div class="hero-content">
+            <div class="hero-eyebrow">
+                <div class="line"></div>
+                <span>Inmobiliaria</span>
+                <div class="line"></div>
+            </div>
+            <h1 class="hero-title">Inmuebles en <em>venta y renta</em></h1>
+            <p class="hero-desc">Administrador certificado por la Procuraduría Social de la Ciudad de México.</p>
+        </div>
+    </section>
+
+    <!-- CONTENT -->
+    <div class="container">
+        <div class="filtros" role="group" aria-label="Filtrar por operación">
+            <button type="button" data-op="" aria-pressed="true">Todos</button>
+            <button type="button" data-op="Venta" aria-pressed="false">Venta</button>
+            <button type="button" data-op="Renta" aria-pressed="false">Renta</button>
+        </div>
+        <div class="lista" id="lista"></div>
+        <p id="vacio" hidden>Por el momento no hay inmuebles publicados en esta categoría. <a class="inline" href="https://wa.me/5215570070069">Consúltenos por WhatsApp</a>.</p>
+        <p class="muted" style="margin-top: 32px;">Precios y disponibilidad sujetos a cambio sin previo aviso. Al contactarnos se aplica nuestro <a class="inline" href="aviso-privacidad.html">Aviso de Privacidad</a>.</p>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 GC Consultores Jurídicos &middot; CDMX &middot; Estado de México &middot; Cuernavaca</p>
+        <p style="margin-top: 10px;">
+            <a href="index.html">Volver al inicio</a>
+        </p>
+    </footer>
+
+    <!-- WHATSAPP FLOAT -->
+    <a href="https://wa.me/5215570070069" class="wa-float" target="_blank" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+
+    <script>
+        // Mobile menu
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.querySelector('.nav-links');
+        if (menuBtn && navLinks) {
+            menuBtn.addEventListener('click', () => {
+                const isOpen = navLinks.classList.toggle('active');
+                menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                menuBtn.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
+            });
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    menuBtn.setAttribute('aria-expanded', 'false');
+                    menuBtn.setAttribute('aria-label', 'Abrir menú');
+                });
+            });
+        }
+    </script>
+
+    <script src="inmuebles.js"></script>
+    <script>
+        const lista = document.getElementById('lista');
+        const vacio = document.getElementById('vacio');
+        function nodo(tag, texto, clase) {
+            const n = document.createElement(tag);
+            if (texto) n.textContent = texto;
+            if (clase) n.className = clase;
+            return n;
+        }
+        function pintar(op) {
+            const filtrados = INMUEBLES.filter(i => !op || i.operacion === op);
+            lista.replaceChildren(...filtrados.map(i => {
+                const ficha = nodo('article', '', 'ficha');
+                if (i.foto) {
+                    const img = nodo('img');
+                    img.src = i.foto; img.alt = i.titulo; img.loading = 'lazy';
+                    ficha.append(img);
+                }
+                const info = nodo('div');
+                info.append(nodo('span', 'En ' + i.operacion.toLowerCase()), nodo('h3', i.titulo),
+                    nodo('span', i.precio, 'precio'), nodo('span', i.ubicacion), nodo('p', i.descripcion));
+                const wa = nodo('a', 'Pedir informes por WhatsApp');
+                wa.href = 'https://wa.me/5215570070069?text=' + encodeURIComponent('Hola, me interesa el inmueble: ' + i.titulo);
+                wa.target = '_blank'; wa.rel = 'noopener';
+                info.append(wa);
+                if (i.enlace) {
+                    const l = nodo('a', 'Ver anuncio completo');
+                    l.href = i.enlace; l.target = '_blank'; l.rel = 'noopener';
+                    info.append(l);
+                }
+                ficha.append(info);
+                return ficha;
+            }));
+            vacio.hidden = filtrados.length > 0;
+        }
+        document.querySelectorAll('.filtros button').forEach(b => b.addEventListener('click', () => {
+            document.querySelectorAll('.filtros button').forEach(x => x.setAttribute('aria-pressed', x === b));
+            pintar(b.dataset.op);
+        }));
+        pintar('');
+    </script>
+</body>
+</html>

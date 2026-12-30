@@ -1861,6 +1861,13 @@
         .contact-desc {
             text-align: justify;
         }
+        @media (max-width: 1280px) {
+            .nav-links { display: none; }
+            .nav-cta { display: none; }
+            .menu-btn { display: block; }
+            .nav-links.active { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: rgba(7, 15, 28, 0.97); border-bottom: 1px solid rgba(201, 168, 76, 0.15); padding: 12px 24px 20px; gap: 4px; }
+            .nav-links.active a { padding: 12px 0; font-size: 13px; }
+        }
     </style>
     <link rel="canonical" href="https://gcconsultoresjuridicos.com.mx/">
     <meta property="og:type" content="website">
@@ -1897,6 +1904,7 @@
                 <li><a href="#equipo">Equipo</a></li>
                 <li><a href="#peritaje">Peritaje</a></li>
                 <li><a href="#inmobiliaria">Inmobiliaria</a></li>
+                <li><a href="inmuebles.html">Propiedades</a></li>
                 <li><a href="#gestoria">Gestoría</a></li>
                 <li><a href="#contacto">Contacto</a></li>
             </ul>
@@ -2125,7 +2133,7 @@
                 <div class="team-card reveal">
                     <div class="team-icon"><span>GC</span></div>
                     <h4>Lic. José Gerardo Cañas Aguilar</h4>
-                    <p>Titular del despacho. Abogado litigante y perito en grafoscopía, documentoscopía, dactiloscopía y criminalística.</p>
+                    <p>Titular del despacho. Abogado litigante y perito en grafoscopía, documentoscopía, dactiloscopía y criminalística. Administrador certificado por la Procuraduría Social de la Ciudad de México.</p>
                 </div>
                 <div class="team-card reveal reveal-delay-1">
                     <div class="team-icon"><span>A</span></div>
@@ -2208,7 +2216,7 @@
                 <div class="realty-card reveal">
                     <svg class="realty-icon-svg" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/><path d="M9 11h0M15 11h0"/></svg>
                     <h3>Administración</h3>
-                    <p>Gestión integral de inmuebles: cobranza de rentas, mantenimiento, atención a inquilinos y reportes mensuales al propietario.</p>
+                    <p>Gestión integral de inmuebles: cobranza de rentas, mantenimiento, atención a inquilinos y reportes mensuales al propietario. Administrador certificado por la Procuraduría Social de la Ciudad de México.</p>
                 </div>
                 <div class="realty-card reveal reveal-delay-1">
                     <svg class="realty-icon-svg" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1z"/><circle cx="16" cy="15" r="1.2"/></svg>
@@ -2221,6 +2229,7 @@
                     <p>Publicación, filtrado de candidatos, contratos de arrendamiento, investigación y garantías para propietarios e inquilinos.</p>
                 </div>
             </div>
+            <p style="text-align: center; margin-top: 40px;"><a href="inmuebles.html" class="form-submit" style="display: inline-block; text-decoration: none;">Ver inmuebles en venta y renta</a></p>
         </div>
     </section>
 
