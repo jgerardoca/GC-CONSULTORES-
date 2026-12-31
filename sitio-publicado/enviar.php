@@ -47,16 +47,17 @@ $cuerpo = "Consulta recibida desde el formulario del sitio web.\n\n"
     . "incluidos los patrimoniales o financieros que proporcione, para atender mi consulta.\"\n"
     . 'Fecha y hora (Ciudad de México): ' . $fecha->format('d/m/Y H:i') . "\n";
 
-// Envío autenticado con ZeptoMail (Zoho). La clave vive en un archivo fuera de public_html.
-$archivo = dirname(__DIR__) . '/gc-correo-config.php';
-$config = is_file($archivo) ? require $archivo : null;
-if (!is_array($config) || empty($config['token'])) {
-    error_log('Formulario: falta la clave en gc-correo-config.php');
+// Envío autenticado con ZeptoMail (Zoho CPaaS). La clave va sola en un archivo de texto fuera de public_html.
+$archivo = dirname(__DIR__) . '/gc-clave.txt';
+$texto = is_file($archivo) ? (string) file_get_contents($archivo) : '';
+// Se ignoran el prefijo, los espacios, las comillas y los saltos de línea que queden al pegar.
+$token = preg_replace('/[\s\'"]+/', '', preg_replace('/^.*Zoho-enczapikey/is', '', $texto));
+if ($token === '') {
+    error_log('Formulario: falta la clave en gc-clave.txt');
     responder(500, false);
 }
-$token = preg_replace('/^\s*Zoho-enczapikey\s+/i', '', trim($config['token']));
 
-$peticion = curl_init($config['url'] ?? 'https://api.zeptomail.com/v1.1/email');
+$peticion = curl_init(getenv('GC_CORREO_URL') ?: 'https://cpaas.zoho.com/v1.1/email');
 curl_setopt_array($peticion, [
     CURLOPT_POST => true,
     CURLOPT_RETURNTRANSFER => true,
