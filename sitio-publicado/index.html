@@ -2393,6 +2393,7 @@
                 <!-- Formulario -->
                 <form id="contactForm" class="reveal reveal-delay-1" novalidate>
                     <div class="form-grid">
+                        <input type="text" name="sitio_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px;" />
                         <div class="form-group">
                             <label for="fname">Nombre completo</label>
                             <input type="text" id="fname" name="nombre" placeholder="Ej. María González" required />
@@ -2424,14 +2425,14 @@
                     <div class="form-group full" style="font-size: 12px; color: var(--gris); line-height: 1.6;">
                             <p><strong>Aviso de privacidad simplificado.</strong> Responsable: Lic. José Gerardo Cañas Aguilar (GC Consultores Jurídicos), Av. Coyoacán 635, Col. Del Valle, Benito Juárez, C.P. 03100, Ciudad de México. Datos: nombre, correo, teléfono o WhatsApp, área y descripción de su asunto; no incluya datos sensibles. Finalidades: atender su consulta, cotizar y prestar los servicios que contrate; el envío de publicidad requiere su consentimiento expreso. Para limitar el uso o divulgación de sus datos escriba a atencionaclientes@gcconsultoresjuridicos.com.mx. Consulte el <a href="aviso-privacidad.html" style="color: var(--dorado);">Aviso de Privacidad integral</a>.</p>
                             <label for="fconsent" style="display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; text-transform: none; letter-spacing: normal; font-size: 12px; font-weight: 400; color: var(--blanco);">
-                                <input type="checkbox" id="fconsent" required style="appearance: auto; width: 18px; height: 18px; flex: none; padding: 0; margin-top: 1px; accent-color: var(--dorado);" />
+                                <input type="checkbox" id="fconsent" name="consentimiento" value="si" required style="appearance: auto; width: 18px; height: 18px; flex: none; padding: 0; margin-top: 1px; accent-color: var(--dorado);" />
                                 <span>He leído el Aviso de Privacidad y consiento el tratamiento de mis datos, incluidos los patrimoniales o financieros que proporcione, para atender mi consulta.</span>
                             </label>
                         </div>
                     </div>
-                    <button type="submit" class="form-submit">Enviar por WhatsApp</button>
+                    <button type="submit" class="form-submit">Enviar consulta</button>
                     <div class="form-success" id="formSuccess" role="alert">
-                        Se abrió WhatsApp con su mensaje listo para enviar. Si no se abrió automáticamente, escríbanos directamente al 55 7007 0069.
+                        Su consulta fue enviada.
                     </div>
                 </form>
             </div>
@@ -2532,29 +2533,30 @@
                     valid = false;
                 }
                 if (!valid) return;
-                const nombre = document.getElementById('fname').value.trim();
-                const email = document.getElementById('femail').value.trim();
-                const asunto = document.getElementById('fasunto').value;
-                const mensaje = document.getElementById('fmensaje').value.trim();
-                const texto = 'Hola, mi nombre es ' + nombre + '.\n\n' +
-                    'Área de consulta: ' + asunto + '\n' +
-                    'Correo: ' + email + '\n\n' +
-                    'Descripción de mi asunto:\n' + mensaje + '\n\n' +
-                    'He leído el Aviso de Privacidad y consiento el tratamiento de mis datos para atender mi consulta.';
-                const url = 'https://wa.me/5215570070069?text=' + encodeURIComponent(texto);
-                const ventana = window.open(url, '_blank');
-                formSuccess.style.display = 'block';
-                if (ventana) {
-                    ventana.opener = null;
-                    formSuccess.textContent = 'Se abrió WhatsApp con su mensaje listo para enviar.';
-                    form.reset();
-                } else {
-                    const enlace = document.createElement('a');
-                    enlace.href = url; enlace.target = '_blank'; enlace.rel = 'noopener';
-                    enlace.textContent = 'Abrir WhatsApp con mi mensaje';
-                    enlace.style.color = 'var(--dorado)';
-                    formSuccess.replaceChildren('Su navegador bloqueó la ventana. Sus datos siguen en el formulario. ', enlace);
-                }
+                const boton = form.querySelector('.form-submit');
+                const correoDespacho = 'atencionaclientes@gcconsultoresjuridicos.com.mx';
+                boton.disabled = true;
+                boton.textContent = 'Enviando…';
+                formSuccess.style.display = 'none';
+                fetch('enviar.php', { method: 'POST', body: new FormData(form) })
+                    .then(r => r.json())
+                    .then(r => {
+                        if (!r.ok) throw new Error('no enviado');
+                        formSuccess.textContent = 'Su consulta fue enviada. Le responderemos al correo que indicó.';
+                        form.reset();
+                    })
+                    .catch(() => {
+                        const enlace = document.createElement('a');
+                        enlace.href = 'mailto:' + correoDespacho;
+                        enlace.textContent = correoDespacho;
+                        enlace.style.color = 'var(--dorado)';
+                        formSuccess.replaceChildren('No fue posible enviar su consulta. Sus datos siguen en el formulario. También puede escribir a ', enlace);
+                    })
+                    .finally(() => {
+                        formSuccess.style.display = 'block';
+                        boton.disabled = false;
+                        boton.textContent = 'Enviar consulta';
+                    });
             });
             form.querySelectorAll('input, textarea, select').forEach(el => {
                 el.addEventListener('input', () => {
