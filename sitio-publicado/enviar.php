@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 const DESTINO = 'atencionaclientes@gcconsultoresjuridicos.com.mx';
+const REMITENTE = 'noreply@gcconsultoresjuridicos.com.mx';
 const AREAS = ['Derecho Civil', 'Derecho Mercantil', 'Derecho Familiar', 'Derecho Penal', 'Derecho Laboral',
     'Derecho Administrativo', 'Peritajes', 'Inmobiliaria', 'Gestoría', 'Otro asunto'];
 
@@ -46,14 +47,33 @@ $cuerpo = "Consulta recibida desde el formulario del sitio web.\n\n"
     . "incluidos los patrimoniales o financieros que proporcione, para atender mi consulta.\"\n"
     . 'Fecha y hora (Ciudad de México): ' . $fecha->format('d/m/Y H:i') . "\n";
 
-$titulo = '=?UTF-8?B?' . base64_encode('Consulta web: ' . $asunto) . '?=';
-$encabezados = [
-    'From: Sitio web GC <' . DESTINO . '>',
-    'Reply-To: ' . $email,
-    'MIME-Version: 1.0',
-    'Content-Type: text/plain; charset=UTF-8',
-    'Content-Transfer-Encoding: base64',
-];
+// Envío autenticado con ZeptoMail (Zoho). La clave vive en un archivo fuera de public_html.
+$archivo = dirname(__DIR__) . '/gc-correo-config.php';
+$config = is_file($archivo) ? require $archivo : null;
+if (!is_array($config) || empty($config['token'])) {
+    error_log('Formulario: falta la clave en gc-correo-config.php');
+    responder(500, false);
+}
+$token = preg_replace('/^\s*Zoho-enczapikey\s+/i', '', trim($config['token']));
 
-$enviado = mail(DESTINO, $titulo, chunk_split(base64_encode($cuerpo)), implode("\r\n", $encabezados), '-f' . DESTINO);
+$peticion = curl_init($config['url'] ?? 'https://api.zeptomail.com/v1.1/email');
+curl_setopt_array($peticion, [
+    CURLOPT_POST => true,
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_TIMEOUT => 20,
+    CURLOPT_HTTPHEADER => ['Accept: application/json', 'Content-Type: application/json',
+        'Authorization: Zoho-enczapikey ' . $token],
+    CURLOPT_POSTFIELDS => json_encode([
+        'from' => ['address' => REMITENTE, 'name' => 'Sitio web GC'],
+        'to' => [['email_address' => ['address' => DESTINO]]],
+        'reply_to' => [['address' => $email]],
+        'subject' => 'Consulta web: ' . $asunto,
+        'textbody' => $cuerpo,
+    ]),
+]);
+$respuesta = curl_exec($peticion);
+$codigo = (int) curl_getinfo($peticion, CURLINFO_RESPONSE_CODE);
+$enviado = $respuesta !== false && $codigo >= 200 && $codigo < 300;
+// Se registra solo el código de error, nunca los datos de la persona.
+if (!$enviado) error_log('Formulario: ZeptoMail respondió ' . $codigo . ' ' . curl_error($peticion));
 responder($enviado ? 200 : 500, $enviado);
